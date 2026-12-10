@@ -42,6 +42,9 @@ Tài liệu này là checklist vận hành. Không điền số liệu giả khi
 ## 4. Chốt vòng 1
 
 ```sh
+python scripts/audit_guard.py ket-qua/audit_log_r1.csv \
+  --schedule ket-qua/schedule.csv --round 1 \
+  --out ket-qua/audit_guard_r1.json
 python scripts/audit_report.py ket-qua/audit_log_r1.csv \
   --schedule ket-qua/schedule.csv \
   --out ket-qua/audit_report_r1.json
@@ -55,6 +58,9 @@ python -m labkit --checkpoint round-1
 ## 5. Chốt vòng 2
 
 ```sh
+python scripts/audit_guard.py ket-qua/audit_log_r2.csv \
+  --schedule ket-qua/schedule_r2.csv --round 2 \
+  --out ket-qua/audit_guard_r2.json
 python scripts/audit_report.py ket-qua/audit_log_r2.csv \
   --schedule ket-qua/schedule_r2.csv \
   --out ket-qua/audit_report_r2.json
