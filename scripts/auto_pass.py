@@ -108,7 +108,7 @@ def main():
     in_range = ck.load_snapshot(snaps / f"{src_name}.csv")
     human_keep = {(r["box_id"], r["luat"]): r["ly_do"] for r in csv.DictReader(open(ROOT / "ket-qua/cong_qc_r2.csv", encoding="utf-8"))
                   if r["lat"] == a.lat and r["quyet_dinh"] == "giu_ly_do" and not r["ly_do"].startswith("[TỰ ĐỘNG]")
-                  and "cho K1" not in r["ly_do"]}  # người trước ghi giữ để K1 đối chiếu thì vẫn kiểm
+                  and not any(k in r["ly_do"] for k in ("cho K1", "cho K2"))}  # người trước ghi giữ để lượt sau đối chiếu thì vẫn kiểm
     audit, gate = [], []
     for frame, boxes in in_range.items():
         ctx = ck.Context(ck.load_points(a.data_vf, frame), boxes)
