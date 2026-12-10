@@ -40,3 +40,9 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - Đủ lượt: L2 và L3 có T, K1, K2. **L1 thiếu lượt 3 (K2 = TC)**: chưa có `r1_L1_K2.csv` lúc chốt, nhóm bỏ qua lượt này. Vòng 2 của L1 bắt đầu từ `r1_L1_K1.csv`.
 - Nhật ký `audit_log_r1.csv`: 47 dòng (TB 42 · TC 4 · TA 1).
 - `script_eval` vòng 1 (`script_eval_r1.json`, cờ ở `script_flags_r1.csv`): 118 cờ, 43 lỗi đo được, khớp 3 → recall 0,07, precision tối thiểu 0,025. R_DAY chiếm 76/118 cờ, chỉ khớp 2. Không luật nào bắt E6 (27 lỗi hộp ma trong nhật ký).
+
+## Chuẩn bị vòng 2
+
+- Đề xuất đổi quy tắc: ĐX-01 (R-NXX-07, hộp ma), ĐX-02 (R-NXX-03, hướng đầu xe), ĐX-03 (R-NXX-04, đo đáy) trong `cr_form.csv`, đang `cho_duyet` chờ Coach.
+- `guideline_v1.md`: bản nháp, chỉ áp dụng các đề xuất đã duyệt; chưa có đơn đổi yêu cầu của khách (mục 9.2).
+- `schedule_r2.csv` sinh bằng `session.py --round 2` (cùng SHA256 frame): giữ tác giả, đổi chỗ K1/K2. L1: TA/TC/TB · L2: TB/TA/TC · L3: TC/TB/TA.
