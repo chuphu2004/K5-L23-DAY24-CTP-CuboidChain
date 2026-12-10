@@ -1,12 +1,12 @@
 # Phân công nhóm 3 người · Day 24
 
-Nhóm 3 người (lab cho phép N = 3): 18 frame, 3 phần việc L1–L3, mỗi phần 6 frame. Bí danh **TA, TB, TC**. Chốt ai là ai ở bảng dưới trước 14:00.
+Nhóm 3 người (lab cho phép N = 3): 18 frame, 3 phần việc L1–L3, mỗi phần 6 frame. Bí danh **TA, TB, TC**. Hồ sơ trong `ket-qua/` chỉ dùng bí danh TA/TB/TC.
 
 | Bí danh | Thành viên | Mũ phụ trách cố định |
 | --- | --- | --- |
-| TA | _điền tên_ | **Guideline owner** + **QA lead** (QC 5) |
-| TB | _điền tên_ | **Script lead** + điều phối (đồng hồ, tên file, `labkit`) |
-| TC | _điền tên_ | **Audit lead** + ghép `present.pdf` |
+| TA | Phú | **Guideline owner** + **QA lead** (QC 5) |
+| TB | Việt Anh | **Script lead** + điều phối (đồng hồ, tên file, `labkit`) |
+| TC | Tùng | **Audit lead** + ghép `present.pdf` |
 
 Lý do ghép mũ: Guideline owner bận ở T1/T5, QA lead bận ở T7, nên một người kiêm được. Script lead bận T4 và cổng QC T6. Audit lead bận cuối T3 và T5. Mũ phụ trách không thay việc gán: ai cũng làm đủ T, K1, K2.
 
