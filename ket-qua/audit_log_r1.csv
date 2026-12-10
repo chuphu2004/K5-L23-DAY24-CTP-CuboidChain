@@ -1,1 +1,5 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s01f33,833,Truck,TB,TC,2,E3,chinh,co,T,"dài 4,2→6,8 m, tâm dời 1,5 m: hộp không ôm hết thân xe tải ở Top"
+1,L2,s01f33,833,Truck,TB,TC,2,E2,chinh,co,T,"đáy cao hơn nền 0,44 m ở Side"
+1,L2,s05f07,830,Car,TB,TC,2,E4,chinh,co,PL,"xe tải dài 8,6 m, cao 2,9 m (>5,3 m) bị gán Car; sửa lớp và kích thước"
+1,L2,s05f07,,Cyclist,TB,TC,2,E5,nang,co,PL,người đi xe đạp 11 m bên trái chưa có hộp
