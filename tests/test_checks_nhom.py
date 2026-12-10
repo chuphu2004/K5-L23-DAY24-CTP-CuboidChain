@@ -46,3 +46,22 @@ class GroupRulesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GhiLoiTest(unittest.TestCase):
+    def test_build_row(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from argparse import Namespace
+        import ghi_loi
+        schedule = [{"lat": "L3", "frames": "s05f53 s02f39", "T": "TC", "K1": "TA", "K2": "TB"}]
+        snap = [{"frame": "s05f53", "id": "7", "class": "Car"}]
+        base = dict(round="1", lat="L3", frame="s05f53", box_id="7", ma_loi="E2", muc="chinh", da_sua="co",
+                    nguon_loi="T", ghi_chu="đáy +0,4 m", toi="TA", cls=None)
+        row, seen = ghi_loi.build_row(Namespace(**base), schedule, snap)
+        self.assertEqual((row["class"], row["tac_gia"], row["luot"], seen), ("Car", "TC", "2", "T"))
+        row, _ = ghi_loi.build_row(Namespace(**dict(base, toi="TB", nguon_loi="K1")), schedule, snap)
+        self.assertEqual(row["luot"], "3")
+        for bad in (dict(toi="TC"), dict(ma_loi="E11"), dict(box_id="9"), dict(box_id="", ma_loi="E2"),
+                    dict(nguon_loi="K1"), dict(ghi_chu=" "), dict(frame="s01f01")):
+            with self.assertRaises(ValueError):
+                ghi_loi.build_row(Namespace(**dict(base, **bad)), schedule, snap)
