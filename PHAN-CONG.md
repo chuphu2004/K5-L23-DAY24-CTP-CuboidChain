@@ -30,6 +30,30 @@ Mỗi lượt, mỗi người làm đúng một phần việc. Task nằm trên 
 
 Sau mỗi lượt, **người vừa làm** xuất snapshot ngay trên máy tác giả (`r1_L<n>_T|K1|K2.csv`) và ghi audit (lượt 2, 3) vào phần của mình. Audit lead gom.
 
+## Frame và pre-label (đã chạy)
+
+Nhóm tự chọn 18 frame: seed **24**, trải đủ 5 sequence mỗi phần việc, bỏ 6 frame buổi giảng Day 14, hai frame cùng sequence cách nhau ≥ 5. Danh sách trong `local/frames.txt` (không commit), SHA256 `0614c3ec1f4975a9add0c69528eab607d1e0c96cb488098461967d4f10f6c6cd`. Pre-label: PointPillars Day 14, cấu hình mặc định.
+
+| Phần | Tác giả | Frame | Hộp pre-label | Task CVAT |
+| --- | --- | --- | --- | --- |
+| L1 | Phú (TA) | s04f10 s03f42 s01f43 s04f05 s02f45 s05f48 | 213 | **#56** trên máy Phú, đã nạp, đã xuất `r0_L1.csv` |
+| L2 | Việt Anh (TB) | s04f55 s05f07 s02f01 s01f33 s03f10 s02f31 | 157 | tạo trên máy Việt Anh |
+| L3 | Tùng (TC) | s05f53 s02f39 s01f10 s04f43 s03f20 s04f19 | 185 | tạo trên máy Tùng |
+
+Pre-label đã chạy sẵn cho cả 3 phần: `ket-qua/prelabel/pre_L<n>.csv`. Task phải nằm trên máy tác giả (RULES), nên Việt Anh và Tùng tự tạo task trên CVAT của mình. Với L2 (Tùng thay `2` bằng `3`):
+
+```sh
+git pull
+# trong repo Day 14: ghi 6 frame của L2, mỗi mã một dòng
+printf "%s\n" s04f55 s05f07 s02f01 s01f33 s03f10 s02f31 > frames_L2.txt
+python scripts/vf_cvat.py prelabel --student DAY24-NHOM-L2 --task A --data "DUONG_DAN_DATA_VF" --frames frames_L2.txt --host http://localhost:8080 --user TEN_DANG_NHAP
+# trong repo Day 24, với <ID> là số task vừa in ra
+python scripts/prelabel.py push ket-qua/prelabel/pre_L2.csv --host http://localhost:8080 --user TEN_DANG_NHAP --task <ID>
+python scripts/export_snapshot.py --host http://localhost:8080 --user TEN_DANG_NHAP --task <ID> --out ket-qua/snapshots/r0_L2.csv
+```
+
+Frame L3: `s05f53 s02f39 s01f10 s04f43 s03f20 s04f19`. Commit `r0_L<n>.csv` và ghi task ID vào `ket-qua/session.md`.
+
 ## Việc theo chặng
 
 | Giờ | TA (Guideline + QA) | TB (Script + điều phối) | TC (Audit + present) |
@@ -50,11 +74,11 @@ Sau mỗi lượt, **người vừa làm** xuất snapshot ngay trên máy tác 
 ## Đã chuẩn bị sẵn trong repo
 
 - `ket-qua/checks.py`: starter + 4 luật nhóm (tổng 7 luật): `R_HUONG_TRUC` (E1 lệch trục), `R_NGUOC_DAU` (E1 ngược đầu so với xe lân cận), `R_TRUNG` (E6 hộp trùng, BEV-IoU > 0,3), `R_MA_MAT_DAT` (E6 hộp chỉ chứa nền). Test: `python -m unittest tests.test_checks_nhom`.
-- `ket-qua/guideline_v0.md`: nháp 7 Rule ID, cần cả nhóm chốt ngưỡng.
+- `ket-qua/guideline_v0.md`: 7 Rule ID, đã khớp guideline Day 13/14.
 - `ket-qua/TEAM.md`, `ket-qua/session.md`: khung có lịch ở trên.
 - `ket-qua/member_report_v0.md`, `ket-qua/script_report.md`: khung theo mục 8.3 và T4.
 - `ket-qua/*.csv`: header audit r1/r2, `cr_form`, `qc5`, `qc5-frames`.
 
 ## Còn thiếu, chỉ có trong buổi
 
-Mã nhóm, SEED, danh sách frame, ZIP Data-VF, task ID, đơn đổi yêu cầu (A hoặc B), số gold. Thay `NXX` trong Rule ID bằng mã nhóm khi có.
+Mã nhóm, task L2/L3, đơn đổi yêu cầu (A hoặc B), số gold. Thay `NXX` trong Rule ID bằng mã nhóm khi có.
