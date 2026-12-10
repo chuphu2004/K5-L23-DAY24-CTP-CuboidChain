@@ -18,7 +18,7 @@
 | Phần việc | Frame | T | K1 | K2 | Task ID (máy tác giả) |
 | --- | --- | --- | --- | --- | --- |
 | L1 | s04f10 s03f42 s01f43 s04f05 s02f45 s05f48 | TA | TB | TC | 56 |
-| L2 | s04f55 s05f07 s02f01 s01f33 s03f10 s02f31 | TB | TC | TA | |
+| L2 | s04f55 s05f07 s02f01 s01f33 s03f10 s02f31 | TB | TC | TA | 14 |
 | L3 | s05f53 s02f39 s01f10 s04f43 s03f20 s04f19 | TC | TA | TB | |
 
 Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 185 hộp).
