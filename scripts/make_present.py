@@ -148,7 +148,7 @@ def main():
             table(fig, [0.04, 0.36, 0.92, 0.42], ["Hạng mục", "Số liệu (decision.md, qc5.csv)"], rows, [0.18, 0.74], size=19, height=2.8)
             fig.text(0.04, 0.25, "Bài học: đồng thuận ≠ đúng. 2 hộp ngược đầu đi qua T, K1, K2 mà không ai ghi.",
                      fontsize=17)
-            fig.text(0.04, 0.19, "Gold chưa công bố: số F1 điền sau T8 (gold_report.md).", fontsize=17, color=MUTED)
+            fig.text(0.04, 0.19, "Coach không cung cấp Gold: không có F1; 3/3 lỗi L3 trong mẫu giữ nguyên từ pre-label.", fontsize=17, color=MUTED)
         slide(pdf, 5, "Quyết định QC 5: Rework",
               f"Rework: {len(nang)} lỗi nặng đã xác minh và lỗi chính {len(chinh)}/60 vượt ngưỡng 5%.", s5)
     print(K / "present.pdf")
