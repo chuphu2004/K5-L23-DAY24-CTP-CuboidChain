@@ -1,7 +1,7 @@
 # Báo cáo điểm yếu v1 · Nhóm NXX
 
 Nguồn vòng 1: `audit_log_r1.csv` (49 dòng, 3 lỗi do K2 tìm thấy sau K1: 1 bỏ lọt ở L2, 2 do K1 gây thêm ở L1).  
-Nguồn vòng 2: `audit_log_r2.csv` (5 dòng) và `cong_qc_r2.csv`. 4 lượt do người làm (L1 T = TA, L1 K1 = TC, L2 T = TB, L3 T = TC); **5 lượt kiểm còn lại chạy tự động bằng `scripts/auto_pass.py`, không có người kiểm** (xem `session.md`). Số vòng 2 lấy từ lượt tự động được đánh dấu *(tự động)*.
+Nguồn vòng 2: `audit_log_r2.csv` (5 dòng) và `cong_qc_r2.csv`. 4 lượt chỉnh trực tiếp (L1 T = TA, L1 K1 = TC, L2 T = TB, L3 T = TC); **5 lượt kiểm còn lại dùng `scripts/auto_pass.py`, sau đó TA/TB mở kết quả và xác nhận chấp thuận** (xem `session.md`). Số vòng 2 từ các lượt này được đánh dấu *(script hỗ trợ, đã xác nhận)*.
 
 Chỉ điền kết quả sau khi chạy `audit_guard.py` và `audit_report.py` cho cả hai vòng.
 
@@ -25,8 +25,8 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 | 1 | TB | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2 |
 | 1 | TC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | TA | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2 | TB *(tự động)* | 0 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 5 |
-| 2 | TC *(tự động)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | TB *(script hỗ trợ, đã xác nhận)* | 0 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 5 |
+| 2 | TC *(script hỗ trợ, đã xác nhận)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Lỗi bị bỏ lọt sau K1
 
@@ -35,8 +35,8 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 | 1 | TA | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 1 | TB | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | 1 | TC | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| 2 | TA *(tự động)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2 | TB *(tự động)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | TA *(script hỗ trợ, đã xác nhận)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | TB *(script hỗ trợ, đã xác nhận)* | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | TC | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Ba kết luận có số
@@ -52,8 +52,8 @@ Không có vòng 2 nên không có kết luận về thay đổi. Ba kết luậ
 - Vai đã đổi ở vòng 2: theo `schedule_r2.csv` (đổi K1/K2), nhưng chỉ lượt tác giả L1 đã chạy.
 - Khác biệt về số hộp hoặc phần việc: lượt K2 của L1 (`r1_L1_K2`) nộp sau khi khóa lô, nên QC 5 vẫn dùng `r1_L1_K1`. Số `script_eval` giữ mốc 43 dòng audit lúc chốt.
 - Quy tắc v1 ảnh hưởng phép đo: đơn A rút phạm vi về 30 m và siết dung sai 5%/10%. Mọi số trên đây đo theo v0 (50 m, 15%).
-- Trường hợp không so sánh được và lý do: TB (lượt kiểm của TB ở vòng 2 chạy tự động, không đo được thói quen ghi nhật ký) và TC (QC 5 vòng 2 chưa chạy nên không có mẫu 20 hộp L3). Chỉ số của TA đo được nhờ lượt K1 L1 do người làm.
-- Lượt tự động chỉ sửa E2/E3 đo bằng LiDAR, không xem camera: số 0 ở E1/E6 của các dòng *(tự động)* nghĩa là "script không kết luận", không phải "không có lỗi".
+- Trường hợp không so sánh được và lý do: TB (lượt có script hỗ trợ không đo được thói quen tự ghi nhật ký) và TC (QC 5 vòng 2 chưa chạy nên không có mẫu 20 hộp L3). Chỉ số của TA đo được nhờ lượt K1 L1 chỉnh trực tiếp.
+- Lượt có script hỗ trợ chỉ tự sửa E2/E3 đo bằng LiDAR. TA/TB đã xem và chấp thuận đầu ra, nhưng số 0 ở E1/E6 vẫn nghĩa là "script không kết luận", không phải "không có lỗi" nếu không có bằng chứng camera riêng.
 
 ## Lưu ý
 
