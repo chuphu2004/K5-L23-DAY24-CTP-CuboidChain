@@ -21,7 +21,7 @@
 ## Ba nhận xét có số
 
 1. QC 5 lượt đầu tìm 3/60 E2; rework đưa cả ba đáy về gap -0,03 đến -0,01 m, nên lượt kiểm lại đạt 0/60 E2.
-2. Bốn cờ hướng được camera xác nhận là cờ nhầm do làn đối diện, giao lộ hoặc trục PCA; số ca chờ giảm 4/60 → 0/60.
+2. Bốn cờ hướng đã phân xử: L2 #1074 là E1 thật (ngược đầu từ pre-label), đã quay 180° ở rework; ba cờ còn lại là cờ nhầm do làn đối diện, giao lộ hoặc trục PCA. Số ca chờ giảm 4/60 → 0/60.
 3. L1 đạt 0 E6 xác minh trong 20 hộp mẫu mới, so với 27 lỗi E6 tác giả trong nhật ký vòng 1; kết quả này chỉ áp dụng cho mẫu, không phải recall toàn lô.
 
 ## Kết luận
