@@ -50,6 +50,8 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - L1 vòng 2, lượt tác giả (TA): task 59 nạp từ `r1_L1_K1.csv` (64/64 hộp, 40 hộp trong 30 m). Cổng QC trước khi sửa: 3 cờ.
 - `schedule_r2.csv` sinh bằng `session.py --round 2` (cùng SHA256 frame): giữ tác giả, đổi chỗ K1/K2. L1: TA/TC/TB · L2: TB/TA/TC · L3: TC/TB/TA.
 - L1 vòng 2 lượt tác giả xong: `r2_L1_T.csv` (64 hộp, 40 trong 30 m). Cổng QC: 2 cờ còn lại có lý do trong `cong_qc_r2.csv`. Chuyển cho TC (K1).
+- Tiếp tục vòng 2 sau khi chốt (tối 10/12, phân việc ở `phan_viec_r2.md`).
+- L3 vòng 2 lượt tác giả (TC): task 59 máy Tùng, nạp từ `r1_L3_K2.csv` (110/110 hộp, `pp_id` giữ ID nguồn) → `r2_L3_T.csv` (110 hộp, 58 trong 30 m). Sửa theo QC 5: #982 (E1 xoay 180°, hạ đáy), #941 (nâng đáy, vị trí nội suy vì điểm thưa, bị che, 33,5 m). #981: TC xem lại camera, **không ngược đầu**, giữ nguyên (khác kết luận QC 5 Q44, để K2 L3 xem lại). Cổng QC: 23 cờ lúc nạp, 15 đã sửa, 9 giữ có lý do (1 cờ mới ở #1009 sau khi xoay) trong `cong_qc_r2.csv`. Chuyển cho TB (K1).
 
 ## Chốt dự án từ kết quả vòng 1
 
