@@ -49,3 +49,10 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - L1 vòng 2, lượt tác giả (TA): task 59 nạp từ `r1_L1_K1.csv` (64/64 hộp, 40 hộp trong 30 m). Cổng QC trước khi sửa: 3 cờ.
 - `schedule_r2.csv` sinh bằng `session.py --round 2` (cùng SHA256 frame): giữ tác giả, đổi chỗ K1/K2. L1: TA/TC/TB · L2: TB/TA/TC · L3: TC/TB/TA.
 - L1 vòng 2 lượt tác giả xong: `r2_L1_T.csv` (64 hộp, 40 trong 30 m). Cổng QC: 2 cờ còn lại có lý do trong `cong_qc_r2.csv`. Chuyển cho TC (K1).
+
+## Chốt dự án từ kết quả vòng 1
+
+- Nhóm dừng vòng 2 sau lượt tác giả L1 (`r2_L1_T.csv`). Không có `r2_L*_K1/K2`, `r2_L2_T`, `r2_L3_T` và `audit_log_r2.csv` trống.
+- QC 5 (`qc5.csv`, `qc5-frames.csv`, `decision.md`) chạy trên lô cuối vòng 1: `r1_L1_K1`, `r1_L2_K2`, `r1_L3_K2`, guideline v0. Quyết định: **Rework** (2 E1 nặng ở L3; lỗi chính 6/60).
+- `script_report.md` so bộ luật v0 và v1 trên cùng dữ liệu vòng 1: recall 3/43 → 12/43, precision tối thiểu 3/118 → 12/116.
+- `gold_report.md` cần số Coach công bố ở T8, chưa điền.
