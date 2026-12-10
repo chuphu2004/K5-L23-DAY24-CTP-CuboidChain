@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | 1 | TA | Guideline owner, QA lead |
 | 2 | TB | Script lead, điều phối |
-| 3 | TC | Audit lead |
+| 3 | TC | Audit lead, ghép `present.pdf` |
 
 ## Phần việc vòng 1
 
