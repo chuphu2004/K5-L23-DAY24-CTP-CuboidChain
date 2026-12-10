@@ -44,8 +44,8 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 Vòng 2 đã đủ snapshot T/K1/K2; QC 5 mới cho ba kết luận sau:
 
 1. Lỗi tác giả tập trung ở hộp ma: E6 chiếm 27/44 lỗi tác giả của cả nhóm (61%), toàn bộ ở L1. Luật R_NGUOI_MA (ĐX-01) bắt được 10/27 ca này trên cùng dữ liệu, trong khi bộ luật v0 bắt 0/27.
-2. QC 5 vòng 2 còn 3/60 lỗi E2 chính (5,0%): L2 có 2 ca, L3 có 1 ca; không có lỗi nặng đã xác minh.
-3. Bốn hộp có cờ hướng và một cụm E5 mới vẫn chờ phân xử, nên quyết định đúng là Hold thay vì suy diễn số 0 của script thành “không lỗi”.
+2. QC 5 vòng 2 có 3/60 lỗi E2 chính (5,0%): L2 có 2 ca, L3 có 1 ca.
+3. TA phân xử 4 cờ hướng trên camera: L2 #1074 ngược đầu (lỗi nặng E1) → **Rework**. Hướng sai này có từ pre-label và giữ qua cả 6 snapshot. Ở vòng 2 TB đã giữ cờ "cho K1 đối chiếu", nhưng K1 L2 chạy bằng `auto_pass.py` nên không ai mở camera. Cụm E5 `c19` không đủ bằng chứng để tính.
 
 ## Khác biệt cần nêu khi so sánh
 

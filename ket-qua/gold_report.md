@@ -26,4 +26,4 @@
 
 ## Kết luận
 
-Không có Gold nên không tính được 23 điểm đối chiếu Gold. Quyết định nội bộ hiện là **Hold** do bốn ca hướng và một ứng viên E5 chưa phân xử; khi Coach công bố Gold, phải đối chiếu đúng ba snapshot K2 vòng 2 nói trên.
+Không có Gold nên không tính được 23 điểm đối chiếu Gold. Quyết định nội bộ là **Rework**: TA phân xử 4 cờ hướng trên camera, L2 #1074 ngược đầu (lỗi nặng E1); khi Coach công bố Gold, phải đối chiếu đúng ba snapshot K2 vòng 2 nói trên.

@@ -142,16 +142,16 @@ def main():
 
         def s5(fig):
             rows = [["Mẫu cuboid", "60 hộp (20 / phần, seed 24), lô r2_*_K2, phạm vi 30 m"],
-                    ["Lỗi nặng", f"{len(nang)}/60 đã xác minh"],
-                    ["Lỗi chính", f"{len(chinh)}/60 = {len(chinh) / 60:.0%}: 3 ca E2"],
-                    ["Ca chờ", f"{len(pending)} cờ hướng + 1 cụm E5 cần phân xử"],
-                    ["Quét E5", "3/3 frame đã quét lại trên lô vòng 2"]]
+                    ["Lỗi nặng", f"{len(nang)}/60: L2 #1074 ngược đầu, giữ từ pre-label qua 6 snapshot"],
+                    ["Lỗi chính", f"{len(chinh)}/60 = {len(chinh) / 60:.0%}: 3 ca E2 (đáy lệch 0,42–0,65 m)"],
+                    ["Ca chờ", f"{len(pending)}: 4 cờ hướng đã phân xử (1 sai, 2 đúng, 1 đã là E2)"],
+                    ["Quét E5", "3/3 frame, E5 xác minh 0/3 (1 cụm không đủ bằng chứng)"]]
             table(fig, [0.04, 0.36, 0.92, 0.42], ["Hạng mục", "Số liệu (decision.md, qc5.csv)"], rows, [0.18, 0.74], size=19, height=2.8)
-            fig.text(0.04, 0.25, "Bài học: cổng script hỗ trợ sàng lọc nhưng không thay thế kiểm camera.",
+            fig.text(0.04, 0.25, "Bài học: hộp có cờ hướng được giữ \"cho K1 đối chiếu\" nhưng K1 chạy bằng script, không ai mở camera.",
                      fontsize=17)
-            fig.text(0.04, 0.19, "Coach không cung cấp Gold: không bịa F1; chờ đối chiếu đúng lô r2_*_K2.", fontsize=17, color=MUTED)
-        slide(pdf, 5, "Quyết định QC 5: Hold",
-              f"Hold: {len(chinh)}/60 lỗi chính và {len(pending)} ca hướng + 1 cụm E5 còn chờ phân xử.", s5)
+            fig.text(0.04, 0.19, "Coach không cung cấp Gold: không có F1; dùng mẫu QC 5 làm bằng chứng.", fontsize=17, color=MUTED)
+        slide(pdf, 5, "Quyết định QC 5: Rework",
+              f"Rework: {len(nang)} lỗi nặng đã xác minh (E1); lỗi chính {len(chinh)}/60 = {len(chinh) / 60:.0%}.", s5)
     print(K / "present.pdf")
 
 

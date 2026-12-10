@@ -66,6 +66,7 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 ## Chốt dự án trên lô v1 vòng 2
 
 - Tối cùng ngày hoàn thành đủ T/K1/K2 cho L1–L3: 6 lượt người làm và 3 lượt dùng script, xem mục trên.
-- QC 5 được rút lại trên `r2_L1_K2`, `r2_L2_K2`, `r2_L3_K2`, guideline v1, seed 24: 60 hộp, 3 E2 chính, 4 cờ hướng chờ phân xử; quét E5 một frame mỗi phần. Quyết định: **Hold** do còn bằng chứng chờ.
+- QC 5 được rút lại trên `r2_L1_K2`, `r2_L2_K2`, `r2_L3_K2`, guideline v1, seed 24: 60 hộp, 3 E2 chính, 4 cờ hướng chờ phân xử; quét E5 một frame mỗi phần. Ban đầu ghi **Hold** do còn bằng chứng chờ.
+- TA phân xử trên camera (ghi trong `scripts/finalize_qc5_r2.py`): L2 #1074 ngược đầu (E1, lỗi nặng, có từ pre-label `r0_L2` #780); #1104, #1205 đúng hướng; #1159 nhìn ngang, đã là E2. Cụm E5 `c19` không xác minh được. Quyết định đổi thành **Rework**.
 - `script_report.md` so bộ luật v0 và v1 trên cùng dữ liệu vòng 1: recall 3/43 → 12/43, precision tối thiểu 3/118 → 12/116.
 - Coach không cung cấp Gold. `gold_report.md` ghi rõ điều này và thay số Gold bằng mẫu QC 5 cùng chuyển tiếp giữa các snapshot.
