@@ -17,9 +17,10 @@ Căn cứ: QC 5 sau rework được rút trên đúng lô v1 sau K2 vòng 2. M�
 
 - 60 hộp duy nhất, seed 24, 20 hộp mỗi phần việc; mỗi phần có ít nhất một Truck/Bus và năm hộp ở dải 20–30 m.
 - Tất cả 15 frame trong mẫu đã được dựng overlay camera và đối chiếu LiDAR.
+- Một lỗi nặng E1 đã sửa: L2 #1074 ngược đầu (yaw 93° → 273°), xem dưới.
 - Ba E2 ban đầu đã sửa bằng cách đưa đáy về nền đo ngay dưới hộp. Chạy lại cho gap lần lượt -0,03 m, -0,01 m và -0,01 m; đều đạt ngưỡng ±0,30 m.
 - Bốn cờ hướng đã phân xử:
-  - L2 #1074: xe ở làn ngược chiều, cờ trục PCA là cờ nhầm.
+  - L2 #1074: **lỗi thật, E1 nặng, đã quay 180°**. Hộp ở x = −0,24 m, cùng làn ego ngay sau #1072 (x = −0,19 m, yaw 270°); các xe cùng chiều bên cạnh đều ~271°. Mặt gần của cụm điểm đi 19,6 → 18,7 → 17,1 → 15,7 → 15,8 m qua s03f08–f12, cùng nhịp với #1072, nên xe chạy cùng chiều ego. Cam09 bị xe gần che. Hướng sai có từ pre-label `r0_L2` #780 và giữ qua 6 snapshot; vòng 2 TB đã giữ cờ cho K1, nhưng K1 L2 chạy bằng script.
   - L2 #1104: đầu xe tải khớp hướng làn, cờ trục là cờ nhầm.
   - L3 #1205: xe ở làn đối diện, `R_NGUOC_DAU` so nhầm xe khác làn.
   - L3 #1159: camera giao lộ xác nhận hướng đúng.

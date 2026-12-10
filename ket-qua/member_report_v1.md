@@ -45,7 +45,7 @@ Vòng 2 đã đủ snapshot T/K1/K2; QC 5 mới cho ba kết luận sau:
 
 1. Lỗi tác giả tập trung ở hộp ma: E6 chiếm 27/44 lỗi tác giả của cả nhóm (61%), toàn bộ ở L1. Luật R_NGUOI_MA (ĐX-01) bắt được 10/27 ca này trên cùng dữ liệu, trong khi bộ luật v0 bắt 0/27.
 2. QC 5 lượt đầu tìm 3/60 lỗi E2; sau rework, chạy lại đạt 60/60, không còn lỗi nặng/chính trong mẫu.
-3. Bốn cờ hướng được camera xác nhận là cờ nhầm và ứng viên E5 `c19` là cột/biển; quyết định cuối chuyển từ Hold sang Release trên bằng chứng đã phân xử.
+3. Một cờ hướng là lỗi thật: L2 #1074 ngược đầu từ pre-label, đi qua cả 6 snapshot vì K1 L2 chạy bằng script, không ai mở camera; đã quay 180° ở rework. Ba cờ hướng còn lại là cờ nhầm, và ứng viên E5 `c19` là cột/biển; quyết định cuối chuyển từ Hold sang Release trên bằng chứng đã phân xử.
 
 ## Khác biệt cần nêu khi so sánh
 

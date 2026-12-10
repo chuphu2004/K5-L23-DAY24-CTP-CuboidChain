@@ -13,7 +13,7 @@ fields = ["qc_id", "lat", "frame", "box_id", "class", "dist_m", "dung_sai",
 e2 = {}
 pending_heading = set()
 resolved_heading = {
-    "1074": "camera xác nhận xe ở làn ngược chiều; trục PCA gây cờ nhầm",
+    "1074": "E1 ngược đầu đã sửa ở rework (yaw 93°→273°): xe cùng làn ego sau #1072 (yaw 270°), cụm điểm tiến về ego qua s03f08–f12 cùng nhịp #1072",
     "1104": "camera xác nhận đầu xe tải khớp hướng làn; cờ trục là cờ nhầm",
     "1205": "camera xác nhận xe ở làn đối diện; R_NGUOC_DAU so nhầm khác làn",
     "1159": "camera giao lộ xác nhận hướng xe; đáy đã sửa về nền",
