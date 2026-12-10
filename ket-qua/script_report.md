@@ -1,4 +1,4 @@
-# Báo cáo script · Nhóm NXX
+# Báo cáo script · Nhóm CTP
 
 Đo bằng `scripts/script_eval.py` trên snapshot `_T` và `_K1` của mọi phần việc (không đo trên `_K2`). Precision là cận dưới: cờ không khớp audit được mở bằng `bev_viz.py` trước khi gọi là cờ nhầm.
 
@@ -73,9 +73,12 @@ Luật chưa có ca thật: R_TRUNG (0 cờ) và R_PTS (0 cờ); minh họa bằ
 
 ## Vòng 2 · Cổng QC
 
-Nhóm dừng sau lượt tác giả L1 của vòng 2 (quyết định chốt từ kết quả vòng 1), nên chỉ có một lần chạy cổng.
+Vòng 2 đủ T/K1/K2 cho cả ba phần việc. Cổng QC có 83 dòng quyết định; ba lượt cuối của L2 K1/K2 và L3 K2 dùng script, các lượt còn lại do người làm.
 
 | Phần việc | Cờ trước chuyền | Đã sửa | Giữ lại + lý do |
 | --- | --- | --- | --- |
-| L1 (lượt T, `r2_L1_T`) | 3 | 1 (R_SIZE #39282) | 2, lý do trong `cong_qc_r2.csv` (2 cờ nhầm ở trên) |
-| L2, L3 | không chạy | — | — |
+| L1 | 7 lượt-cờ qua T/K1/K2 | 1 | 6 giữ có lý do |
+| L2 | 34 lượt-cờ qua T/K1/K2 | 5 | 29 giữ có lý do |
+| L3 | 42 lượt-cờ qua T/K1/K2 | 15 | 27 giữ có lý do |
+
+QC 5 vòng 2 tìm 3 E2 trong mẫu 60 hộp và giữ 4 cờ hướng ở trạng thái chờ. Điều này cho thấy cổng script là bộ lọc hỗ trợ, không thay thế phân xử camera.

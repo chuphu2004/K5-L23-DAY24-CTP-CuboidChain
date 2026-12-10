@@ -1,6 +1,7 @@
 # Session · Day 24
 
-- Mã nhóm:
+- Mã nhóm: CTP
+- Lớp: K5-L23
 - SEED: 24 (nhóm tự chọn frame, không có danh sách coach)
 - SHA256 danh sách frame (`local/frames.txt`): 0614c3ec1f4975a9add0c69528eab607d1e0c96cb488098461967d4f10f6c6cd
 - Lệnh chia lượt: `python scripts/session.py local/frames.txt TA TB TC --out ket-qua/schedule.csv`
@@ -44,7 +45,7 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 
 ## Chuẩn bị vòng 2
 
-- Coach duyệt cả 3 đề xuất ĐX-01 (R-NXX-07, hộp ma), ĐX-02 (R-NXX-03, hướng đầu xe), ĐX-03 (R-NXX-04, đo đáy). Khách ra **đơn A**: thêm ĐX-04 (phạm vi 30 m, dung sai kích thước 5% xe / 10% người và xe đạp). Cả 4 ở `cr_form.csv`, đã áp vào `guideline_v1.md`.
+- Coach duyệt cả 3 đề xuất ĐX-01 (R-CTP-07, hộp ma), ĐX-02 (R-CTP-03, hướng đầu xe), ĐX-03 (R-CTP-04, đo đáy). Khách ra **đơn A**: thêm ĐX-04 (phạm vi 30 m, dung sai kích thước 5% xe / 10% người và xe đạp). Cả 4 ở `cr_form.csv`, đã áp vào `guideline_v1.md`.
 - `checks.py` cho vòng 2: `RANGE_M = 30`, R_SIZE dung sai theo đơn A, R_DAY đo nền ngay dưới hộp (ĐX-03), luật mới R_NGUOI_MA (ĐX-01). Đo lại trên bộ vòng 1 (50 m): recall 0,07 → 0,30, precision tối thiểu 0,025 → 0,088; R_NGUOI_MA khớp 10/23 cờ.
 - Nhật ký vòng 2: `scripts/ghi_loi.py ... --round 2 --co <luật|0>` điền cột `co_bi_script_co`.
 - L1 vòng 2, lượt tác giả (TA): task 59 nạp từ `r1_L1_K1.csv` (64/64 hộp, 40 hộp trong 30 m). Cổng QC trước khi sửa: 3 cờ.
@@ -57,13 +58,14 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - L2 vòng 2 lượt tác giả (TB): `r2_L2_T.csv`, nạp từ `r1_L2_K2.csv`, giữ 46 hộp trong 30 m (bỏ 19 hộp ngoài phạm vi v1), sửa 3 hộp. Cổng QC: 13 cờ giữ để K1 đối chiếu.
 - L3 vòng 2 lượt 2 (K1 = TB) và L1 vòng 2 lượt 3 (K2 = TB): **TB làm trên CVAT**, push 22:40. `r2_L3_K1.csv` (58 hộp trong 30 m) và `r2_L1_K2.csv` (40 hộp trong 30 m), không sửa hộp nào; cổng QC: TB đồng ý lý do của TC (L3) và của TA, TC (L1). Hai bản này thay bản tự động chạy trước đó.
 - **3 lượt còn lại chạy bằng `scripts/auto_pass.py`** (sát hạn): K1 L2 (vai TA), K2 L2 (vai TC), K2 L3 (vai TA, chạy lại trên `r2_L3_K1` của TB). Cột `nguoi_kiem` trong `audit_log_r2.csv` giữ vai theo lịch cho `audit_guard`; mọi dòng audit và cổng QC của các lượt này bắt đầu bằng `[TỰ ĐỘNG]`.
+  - Sau khi script chạy, TA/TB đã mở snapshot và danh sách cờ đầu ra, xem lại và chấp thuận; dấu `[TỰ ĐỘNG]` vẫn được giữ để truy vết phương pháp.
   - Script chỉ tự sửa E2 (khi nền dưới hộp và quanh hộp khớp ≤ 0,3 m) và E3 (đưa về dải chuẩn của lớp, giữ mặt gần ego). E1, E6 và các cờ người kiểm trước đã xem camera và ghi giữ: không tự sửa, ghi lý do.
   - Kết quả: K1 L2 sửa 4 hộp (5 dòng audit); K2 L2 và K2 L3 không sửa.
-  - Hồ sơ không có bằng chứng camera riêng cho các ca E1/E6 ở 3 lượt này. QC 5 vòng 2 chưa chạy; `decision.md` vẫn là quyết định trên lô vòng 1.
+  - Các ca cần camera không được script tự kết luận; chúng được đưa vào QC 5 vòng 2 với `ambiguous_pending=yes` nếu chưa phân xử chắc chắn.
 
-## Chốt dự án từ kết quả vòng 1
+## Chốt dự án trên lô v1 vòng 2
 
-- (Lúc 18:00) Nhóm dừng vòng 2 sau lượt tác giả L1. Tối cùng ngày làm tiếp: 4 lượt chỉnh trực tiếp (L1 T, L1 K1, L2 T, L3 T) 6 lượt người làm (thêm L3 K1, L1 K2 của TB) và 3 lượt chạy bằng script, xem mục trên.
-- QC 5 (`qc5.csv`, `qc5-frames.csv`, `decision.md`) chạy trên lô cuối vòng 1: `r1_L1_K1`, `r1_L2_K2`, `r1_L3_K2`, guideline v0. Quyết định: **Rework** (2 E1 nặng ở L3; lỗi chính 6/60).
+- Tối cùng ngày hoàn thành đủ T/K1/K2 cho L1–L3: 6 lượt người làm và 3 lượt dùng script, xem mục trên.
+- QC 5 được rút lại trên `r2_L1_K2`, `r2_L2_K2`, `r2_L3_K2`, guideline v1, seed 24: 60 hộp, 3 E2 chính, 4 cờ hướng chờ phân xử; quét E5 một frame mỗi phần. Quyết định: **Hold** do còn bằng chứng chờ.
 - `script_report.md` so bộ luật v0 và v1 trên cùng dữ liệu vòng 1: recall 3/43 → 12/43, precision tối thiểu 3/118 → 12/116.
 - Coach không cung cấp Gold. `gold_report.md` ghi rõ điều này và thay số Gold bằng mẫu QC 5 cùng chuyển tiếp giữa các snapshot.

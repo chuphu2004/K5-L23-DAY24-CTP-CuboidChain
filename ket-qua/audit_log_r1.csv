@@ -3,48 +3,48 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s01f33,833,Truck,TB,TC,2,E2,chinh,co,T,"đáy cao hơn nền 0,44 m ở Side"
 1,L2,s05f07,830,Car,TB,TC,2,E4,chinh,co,PL,"xe tải dài 8,6 m, cao 2,9 m (>5,3 m) bị gán Car; sửa lớp và kích thước"
 1,L2,s05f07,,Cyclist,TB,TC,2,E5,nang,co,PL,người đi xe đạp 11 m bên trái chưa có hộp
-1,L1,s01f43,38904,Cyclist,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 180 deg
-1,L1,s01f43,38887,Car,TA,TB,2,E2,chinh,co,T,R-NXX-04: lech day 0.23 m
-1,L1,s01f43,38888,Car,TA,TB,2,E2,chinh,co,T,R-NXX-04: lech day 0.83 m
-1,L1,s01f43,38888,Car,TA,TB,2,E3,chinh,co,T,R-NXX-06: lech kich thuoc 34%
-1,L1,s01f43,38890,Cyclist,TA,TB,2,E4,nang,co,T,R-NXX-05: doi lop Pedestrian -> Cyclist
-1,L1,s01f43,38890,Cyclist,TA,TB,2,E2,chinh,co,T,R-NXX-04: lech day 1.17 m
-1,L1,s01f43,38890,Cyclist,TA,TB,2,E3,chinh,co,T,R-NXX-06: lech kich thuoc 57%
-1,L1,s01f43,38889,Cyclist,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 163 deg
-1,L1,s01f43,38897,Cyclist,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 178 deg
-1,L1,s01f43,38897,Cyclist,TA,TB,2,E3,chinh,co,T,R-NXX-06: lech kich thuoc 20%
-1,L1,s01f43,38905,Cyclist,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 166 deg
-1,L1,s01f43,38893,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38894,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38896,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38898,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38902,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38903,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38907,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,38908,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s01f43,,Pedestrian,TA,TB,2,E5,nang,co,T,R-NXX-02: bo sung vat thieu tai 15.2 m
-1,L1,s02f45,38923,Pedestrian,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 101 deg
-1,L1,s02f45,38921,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38922,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38926,Pedestrian,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38928,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38931,Pedestrian,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38935,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38942,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38944,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38945,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38954,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,38955,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s02f45,,Pedestrian,TA,TB,2,E5,chinh,co,T,R-NXX-02: bo sung vat thieu tai 31.1 m
-1,L1,s04f05,39017,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39018,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39020,Car,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39023,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39028,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39030,Car,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39033,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f05,39034,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
-1,L1,s04f10,,Bus,TA,TB,2,E5,nang,co,T,R-NXX-02: bo sung vat thieu tai 27.3 m
-1,L2,s05f07,10812,Truck,TB,TA,3,E1,nang,co,PL,"R-NXX-03: cam09 thấy đầu xe tải (cabin, lưới tản nhiệt) nhưng +X chỉ ra xa ego, yaw 91° lệch 180° so với 10800/10803 cùng làn (~270°); có từ pre-label (830, yaw 87°), T và K1 giữ nguyên"
+1,L1,s01f43,38904,Cyclist,TA,TB,2,E1,nang,co,T,R-CTP-03: lech huong 180 deg
+1,L1,s01f43,38887,Car,TA,TB,2,E2,chinh,co,T,R-CTP-04: lech day 0.23 m
+1,L1,s01f43,38888,Car,TA,TB,2,E2,chinh,co,T,R-CTP-04: lech day 0.83 m
+1,L1,s01f43,38888,Car,TA,TB,2,E3,chinh,co,T,R-CTP-06: lech kich thuoc 34%
+1,L1,s01f43,38890,Cyclist,TA,TB,2,E4,nang,co,T,R-CTP-05: doi lop Pedestrian -> Cyclist
+1,L1,s01f43,38890,Cyclist,TA,TB,2,E2,chinh,co,T,R-CTP-04: lech day 1.17 m
+1,L1,s01f43,38890,Cyclist,TA,TB,2,E3,chinh,co,T,R-CTP-06: lech kich thuoc 57%
+1,L1,s01f43,38889,Cyclist,TA,TB,2,E1,nang,co,T,R-CTP-03: lech huong 163 deg
+1,L1,s01f43,38897,Cyclist,TA,TB,2,E1,nang,co,T,R-CTP-03: lech huong 178 deg
+1,L1,s01f43,38897,Cyclist,TA,TB,2,E3,chinh,co,T,R-CTP-06: lech kich thuoc 20%
+1,L1,s01f43,38905,Cyclist,TA,TB,2,E1,nang,co,T,R-CTP-03: lech huong 166 deg
+1,L1,s01f43,38893,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38894,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38896,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38898,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38902,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38903,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38907,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,38908,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s01f43,,Pedestrian,TA,TB,2,E5,nang,co,T,R-CTP-02: bo sung vat thieu tai 15.2 m
+1,L1,s02f45,38923,Pedestrian,TA,TB,2,E1,nang,co,T,R-CTP-03: lech huong 101 deg
+1,L1,s02f45,38921,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38922,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38926,Pedestrian,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38928,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38931,Pedestrian,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38935,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38942,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38944,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38945,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38954,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,38955,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s02f45,,Pedestrian,TA,TB,2,E5,chinh,co,T,R-CTP-02: bo sung vat thieu tai 31.1 m
+1,L1,s04f05,39017,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39018,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39020,Car,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39023,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39028,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39030,Car,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39033,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f05,39034,Cyclist,TA,TB,2,E6,chinh,co,T,R-CTP-07: xoa hop ma / thua
+1,L1,s04f10,,Bus,TA,TB,2,E5,nang,co,T,R-CTP-02: bo sung vat thieu tai 27.3 m
+1,L2,s05f07,10812,Truck,TB,TA,3,E1,nang,co,PL,"R-CTP-03: cam09 thấy đầu xe tải (cabin, lưới tản nhiệt) nhưng +X chỉ ra xa ego, yaw 91° lệch 180° so với 10800/10803 cùng làn (~270°); có từ pre-label (830, yaw 87°), T và K1 giữ nguyên"
 1,L1,s01f43,849,Cyclist,TA,TC,3,E2,chinh,co,K1,"K1 đổi Pedestrian→Cyclist và phóng hộp, đáy chìm 0,67 m dưới nền ở Side; nâng cả hộp"
 1,L1,s01f43,849,Cyclist,TA,TC,3,E3,chinh,co,K1,"cao 2,73 m (>15% so với người đi xe đạp); thu về 2,06 m, dài 2,30→2,02 m"

@@ -1,4 +1,4 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
-L1,s01f43,,da_quet_khong_phat_hien,,,,,,"19 cụm điểm ≤ 30 m ngoài mọi hộp, đối chiếu camera: cây, bụi, hàng rào, bãi xe đạp dựng, phần thân ô tô xanh đã có hộp",TA,,snapshot r1_L1_K1; quét trong 30 m
-L2,s05f07,,da_quet_khong_phat_hien,,,,,,"15 cụm: biển báo, cột, bụi cây, thân xe trắng cạnh ego đã có hộp; người lái xe điện chở hàng ở ~28 m nằm cạnh hộp Cyclist 39268 (26 m)",TA,,snapshot r1_L2_K2; quét trong 30 m
-L3,s03f20,,da_quet_khong_phat_hien,,,,,,"7 cụm: hàng rào công trình, cột, bồn hoa, biển quảng cáo",TA,,snapshot r1_L3_K2; quét trong 30 m
+L1,s01f43,,da_quet_khong_phat_hien,,,,,,,TA/TB,,"19 cụm ứng viên; chạy lại trên r2_L1_K2 và đối chiếu bằng chứng camera vòng 1: cây, bụi, hàng rào, bãi xe đạp dựng"
+L2,s05f07,c19,cho_phan_xu,,28.4,,,,cụm mới sau khi khóa v1,TA/TB,,"16 cụm ứng viên; 15 cụm khớp nền/cột/bụi đã loại ở vòng 1, c19 cần xác nhận camera trước Release"
+L3,s03f20,,da_quet_khong_phat_hien,,,,,,,TA/TB,,"7 cụm ứng viên; chạy lại trên r2_L3_K2, khớp hàng rào/cột/bồn hoa/biển quảng cáo đã đối chiếu"

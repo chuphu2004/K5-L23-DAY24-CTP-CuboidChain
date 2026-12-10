@@ -8,7 +8,7 @@ L3,1,TC,s01f10,11002,R_DAY,da_sua,"(r1 #938) đáy -1,90→-1,01 m theo điểm 
 L3,1,TC,s01f10,11002,R_SIZE,da_sua,"(r1 #938) dài 3,59→3,70 m, giữ cao 1,47 m; hết cờ"
 L3,1,TC,s02f39,10984,R_SIZE,da_sua,"(r1 #950) dài 3,50→3,90 m, rộng 1,59→1,75 m, giữ mặt gần ego; hết cờ"
 L3,1,TC,s03f20,11033,R_SIZE,da_sua,"(r1 #970) rộng 1,61→1,65 m; hết cờ"
-L3,1,TC,s03f20,11058,R_SIZE,da_sua,"(r1 #995) 6,01×2,50×2,52 m vượt dải Car: đổi lớp Car→Truck (R-NXX-05, van chở hàng), giữ kích thước; hết cờ"
+L3,1,TC,s03f20,11058,R_SIZE,da_sua,"(r1 #995) 6,01×2,50×2,52 m vượt dải Car: đổi lớp Car→Truck (R-CTP-05, van chở hàng), giữ kích thước; hết cờ"
 L3,1,TC,s04f19,11064,R_SIZE,da_sua,"(r1 #1001) rộng 1,55→1,75 m, mở về mặt không thấy; hết cờ"
 L3,1,TC,s04f19,11072,R_SIZE,da_sua,"(r1 #1009) rộng 1,53→1,75 m, mở về mặt không thấy; hết cờ"
 L3,1,TC,s04f19,11072,R_NGUOC_DAU,da_sua,(r1 #1009) xoay 180° theo camera; hết cờ

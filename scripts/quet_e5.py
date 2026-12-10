@@ -1,9 +1,14 @@
 """Ứng viên E5: cụm điểm trong 30 m, cao hơn nền 0,3–2,5 m, không nằm trong hộp nào. Ghi CSV dạng snapshot để vẽ crop."""
-import csv, math, sys, numpy as np
+import argparse, csv, math, sys, numpy as np
 from pathlib import Path
 sys.path.insert(0, "ket-qua"); import checks
-checks.RANGE_M = 50; D = Path("/home/phu/Documents/AI20K/data/Data-VF")
-jobs = [a.split(":") for a in sys.argv[2:]]  # snap:frame
+ap = argparse.ArgumentParser()
+ap.add_argument("out", type=Path)
+ap.add_argument("jobs", nargs="+", help="snapshot:frame")
+ap.add_argument("--data-vf", type=Path, default=Path("Data-VF"))
+args = ap.parse_args()
+checks.RANGE_M = 50; D = args.data_vf
+jobs = [a.split(":") for a in args.jobs]  # snap:frame
 out = []
 for snap, f in jobs:
     bs = checks.load_snapshot(Path(f"ket-qua/snapshots/{snap}.csv"))[f]; P = checks.load_points(D, f)
@@ -36,4 +41,4 @@ for snap, f in jobs:
         out.append(dict(frame=f, id=f"c{len(out)}", **{"class": "Car"}, x=x, y=y, z=(c[:, 2].min() + c[:, 2].max()) / 2,
                         l=l, w=w, h=hgt, yaw=0.0 if ext[0] >= ext[1] else math.pi / 2, occluded=0))
         print(f, f"c{len(out)-1}", f"{math.hypot(x, y):.1f} m", f"pts {len(c)}", f"ext {ext.round(1)} h {hgt:.1f}")
-w = csv.DictWriter(open(sys.argv[1], "w", newline=""), checks.FIELDS); w.writeheader(); w.writerows(out)
+w = csv.DictWriter(open(args.out, "w", newline=""), checks.FIELDS); w.writeheader(); w.writerows(out)

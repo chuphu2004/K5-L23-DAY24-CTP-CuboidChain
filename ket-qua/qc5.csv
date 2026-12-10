@@ -1,61 +1,61 @@
 qc_id,lat,frame,box_id,class,dist_m,dung_sai,ma_loi,muc,rule_id,ambiguous_pending,ghi_chu
-Q01,L1,s05f48,925,Truck,4.7,15% (guideline v0),,dat,,no,"Truck dài 4,84 m, cao 2,02 m: van xanh có cửa sổ hông, có thể là van chở người (Car theo R-NXX-05); đề nghị phân xử, chưa tính lỗi; snapshot r1_L1_K1"
-Q02,L1,s04f10,919,Car,38.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q03,L1,s02f45,870,Pedestrian,32.5,15% (guideline v0),E6,chinh,R-NXX-07,no,"cam09: hộp nằm trên cột, người đi bộ thật đứng cạnh chưa có hộp riêng; 28 điểm; snapshot r1_L1_K1"
-Q04,L1,s02f45,878,Car,40.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q05,L1,s04f10,922,Car,47.8,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q06,L1,s01f43,847,Car,36.7,15% (guideline v0),E3,chinh,R-NXX-06,no,"Car cao 2,42 m, ngoài khoảng Bảng 4.3 + 15% (≤ 2,415 m); van trắng cam03; snapshot r1_L1_K1"
-Q07,L1,s04f10,912,Car,15.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q08,L1,s04f10,915,Car,23.4,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q09,L1,s01f43,849,Cyclist,18.3,15% (guideline v0),E3,chinh,R-NXX-06,no,"Cyclist cao 2,73 m, dài 2,30 m; Bảng 4.3 cao ≤ 2,0 m (+15% = 2,3 m); snapshot r1_L1_K1"
-Q10,L1,s04f10,918,Car,20.0,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q11,L1,s05f48,926,Car,30.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q12,L1,s02f45,865,Car,6.8,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q13,L1,s04f10,913,Car,29.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q14,L1,s04f10,916,Car,13.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q15,L1,s01f43,839,Car,8.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q16,L1,s04f05,887,Car,27.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q17,L1,s04f05,888,Car,23.7,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q18,L1,s04f10,923,Car,30.8,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q19,L1,s04f05,906,Pedestrian,32.4,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q20,L1,s01f43,846,Car,31.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L1_K1"
-Q21,L2,s01f33,39213,Truck,42.8,15% (guideline v0),E6,chinh,R-NXX-07,no,"cam03 chỉ thấy bụi cây và hàng cây ở vị trí hộp; 25 điểm, cao tối đa 1,1 m trên nền quanh; snapshot r1_L2_K2"
-Q22,L2,s05f07,39262,Car,39.9,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q23,L2,s02f31,39229,Car,33.0,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q24,L2,s05f07,39260,Car,32.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q25,L2,s04f55,39249,Car,34.6,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q26,L2,s04f55,39252,Car,35.9,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q27,L2,s03f10,39237,Car,39.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q28,L2,s05f07,39254,Car,17.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q29,L2,s02f31,39227,Car,4.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q30,L2,s03f10,39240,Car,19.0,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q31,L2,s01f33,39212,Pedestrian,18.0,15% (guideline v0),,dat,,no,"Pedestrian trùng chậu cây ở cổng toà nhà trên cam08; điểm cao 0,35–1,6 m trên nền; chưa đủ bằng chứng để gọi hộp ma; snapshot r1_L2_K2"
-Q32,L2,s05f07,39270,Truck,16.9,15% (guideline v0),E2,chinh,R-NXX-04,no,"đáy -2,07 m, mặt đường quanh hộp -1,73 m: chìm 0,34 m; snapshot r1_L2_K2"
-Q33,L2,s05f07,39259,Car,26.6,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q34,L2,s02f31,39224,Car,24.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q35,L2,s04f55,39248,Car,32.5,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q36,L2,s02f01,39218,Car,13.9,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q37,L2,s05f07,39266,Car,26.4,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q38,L2,s02f31,39228,Car,48.0,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q39,L2,s05f07,39269,Car,28.3,15% (guideline v0),,dat,,no,"bị xe 39254 che trên cam03, không xác nhận được đầu xe; yaw 95° ngược xe trước cùng làn; snapshot r1_L2_K2"
-Q40,L2,s01f33,39211,Car,46.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L2_K2"
-Q41,L3,s01f10,945,Truck,24.4,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q42,L3,s01f10,941,Car,33.5,15% (guideline v0),E2,chinh,R-NXX-04,no,"đáy -1,81 m, mặt đường quanh -1,14 m: chìm 0,67 m; điểm xe trong hộp chỉ tới -0,44 m; snapshot r1_L3_K2"
-Q43,L3,s03f20,963,Car,40.6,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q44,L3,s03f20,981,Car,36.2,15% (guideline v0),E1,nang,R-NXX-03,no,"cam07 thấy rõ đầu xe đỏ (kính chắn gió, đèn pha, biển trước) nhưng +X chỉ ra xa ego: lệch ~180°; snapshot r1_L3_K2"
-Q45,L3,s03f20,982,Car,36.8,15% (guideline v0),E1,nang,R-NXX-03,no,"yaw 79°, hai xe cùng làn trong 10 m (968: 266°, 974: 262°) và cam09 thấy đầu xe đi sau: ngược đầu; đáy còn lơ lửng +0,56 m (E2); snapshot r1_L3_K2"
-Q46,L3,s01f10,943,Car,36.7,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q47,L3,s03f20,980,Car,27.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q48,L3,s02f39,949,Car,31.5,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q49,L3,s03f20,972,Car,24.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q50,L3,s04f43,1034,Cyclist,16.6,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q51,L3,s04f19,1022,Cyclist,12.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q52,L3,s02f39,956,Car,34.9,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q53,L3,s04f19,1005,Car,28.1,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q54,L3,s03f20,977,Car,17.7,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q55,L3,s03f20,975,Car,22.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q56,L3,s04f19,1014,Car,16.7,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q57,L3,s03f20,976,Car,46.0,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q58,L3,s03f20,966,Car,28.3,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q59,L3,s01f10,944,Bus,46.4,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
-Q60,L3,s04f19,1016,Car,19.2,15% (guideline v0),,dat,,no,"camera + điểm: đạt (hướng, đáy, lớp); snapshot r1_L3_K2"
+Q01,L1,s05f48,1278,Truck,4.7,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 9314 điểm; gap=0.01 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q02,L1,s04f10,1231,Bus,27.3,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 1237 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q03,L1,s04f05,1258,Car,21.2,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 332 điểm; gap=0.02 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q04,L1,s01f43,1248,Cyclist,22.1,10% (guideline v1),,dat,,no,snapshot r2_L1_K2; 75 điểm; gap=-0.27 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q05,L1,s01f43,1250,Cyclist,22.4,10% (guideline v1),,dat,,no,snapshot r2_L1_K2; 67 điểm; gap=-0.07 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q06,L1,s04f10,1220,Car,29.2,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 93 điểm; gap=-0.15 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q07,L1,s02f45,1270,Car,21.6,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 277 điểm; gap=0.09 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q08,L1,s01f43,1252,Cyclist,14.4,10% (guideline v1),,dat,,no,snapshot r2_L1_K2; 193 điểm; gap=-0.17 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q09,L1,s01f43,1243,Car,24.6,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 73 điểm; gap=-0.06 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q10,L1,s04f05,1260,Car,14.3,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 733 điểm; gap=0.22 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q11,L1,s04f05,1262,Car,3.6,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 6494 điểm; gap=0.02 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q12,L1,s01f43,1242,Car,17.0,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 428 điểm; gap=-0.01 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q13,L1,s04f05,1265,Car,24.0,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 196 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q14,L1,s04f10,1222,Car,23.4,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 146 điểm; gap=-0.02 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q15,L1,s01f43,1251,Cyclist,10.8,10% (guideline v1),,dat,,no,snapshot r2_L1_K2; 478 điểm; gap=-0.15 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q16,L1,s04f05,1261,Car,19.1,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 448 điểm; gap=0.09 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q17,L1,s01f43,1237,Car,8.1,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 1565 điểm; gap=0.09 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q18,L1,s02f45,1272,Car,21.9,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 234 điểm; gap=0.05 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q19,L1,s04f10,1216,Car,4.6,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 4476 điểm; gap=0.28 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q20,L1,s04f05,1256,Car,27.1,5% (guideline v1),,dat,,no,snapshot r2_L1_K2; 147 điểm; gap=0.04 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q21,L2,s02f01,1055,Bus,6.2,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 12521 điểm; gap=0.04 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q22,L2,s01f33,1044,Cyclist,27.0,10% (guideline v1),,dat,,no,snapshot r2_L2_K2; 53 điểm; gap=-0.1 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q23,L2,s05f07,1100,Car,26.4,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 112 điểm; gap=0.05 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q24,L2,s02f01,1050,Car,29.7,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 123 điểm; gap=0.07 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q25,L2,s05f07,1099,Car,24.3,5% (guideline v1),E2,chinh,R-CTP-04,no,"snapshot r2_L2_K2; 131 điểm; gap=-0.42 m; đã mở overlay camera của frame và đối chiếu LiDAR; E2: |đáy-nền|=0.42 m > 0,30 m"
+Q26,L2,s03f10,1073,Car,28.4,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 46 điểm; gap=0.09 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q27,L2,s05f07,1089,Car,14.9,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 805 điểm; gap=0.18 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q28,L2,s03f10,1072,Car,7.7,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 1297 điểm; gap=-0.2 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q29,L2,s05f07,1092,Car,14.9,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 612 điểm; gap=0.07 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q30,L2,s02f01,1049,Car,16.3,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 484 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q31,L2,s03f10,1068,Car,4.0,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 2389 điểm; gap=-0.23 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q32,L2,s02f31,1059,Car,18.8,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 372 điểm; gap=0.06 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q33,L2,s03f10,1074,Car,19.0,5% (guideline v1),,cho,,yes,snapshot r2_L2_K2; 51 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; cờ hướng cần TA/TB xác nhận trực tiếp trước Release
+Q34,L2,s05f07,1104,Truck,16.9,5% (guideline v1),,cho,,yes,snapshot r2_L2_K2; 1473 điểm; gap=-0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; cờ hướng cần TA/TB xác nhận trực tiếp trước Release
+Q35,L2,s02f01,1048,Car,21.9,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 290 điểm; gap=-0.03 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q36,L2,s03f10,1069,Car,16.7,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 288 điểm; gap=-0.02 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q37,L2,s05f07,1095,Car,11.6,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 1207 điểm; gap=0.15 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q38,L2,s02f31,1060,Car,19.0,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 446 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q39,L2,s03f10,1077,Cyclist,17.8,10% (guideline v1),E2,chinh,R-CTP-04,no,"snapshot r2_L2_K2; 119 điểm; gap=-0.52 m; đã mở overlay camera của frame và đối chiếu LiDAR; E2: |đáy-nền|=0.52 m > 0,30 m"
+Q40,L2,s01f33,1042,Car,17.3,5% (guideline v1),,dat,,no,snapshot r2_L2_K2; 451 điểm; gap=0.01 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q41,L3,s01f10,1135,Truck,24.4,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 487 điểm; gap=-0.19 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q42,L3,s03f20,1155,Car,28.3,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 142 điểm; gap=0.2 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q43,L3,s04f43,1140,Car,24.7,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 289 điểm; gap=0.18 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q44,L3,s04f19,1194,Car,28.1,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 149 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q45,L3,s01f10,1126,Car,23.9,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 169 điểm; gap=-0.28 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q46,L3,s03f20,1154,Car,20.9,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 289 điểm; gap=0.03 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q47,L3,s01f10,1130,Pedestrian,24.7,10% (guideline v1),,dat,,no,snapshot r2_L3_K2; 55 điểm; gap=0.05 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q48,L3,s03f20,1164,Car,22.3,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 462 điểm; gap=-0.08 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q49,L3,s04f19,1205,Car,19.2,5% (guideline v1),,cho,,yes,snapshot r2_L3_K2; 784 điểm; gap=-0.21 m; đã mở overlay camera của frame và đối chiếu LiDAR; cờ hướng cần TA/TB xác nhận trực tiếp trước Release
+Q50,L3,s04f19,1199,Car,14.6,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 950 điểm; gap=0.04 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q51,L3,s02f39,1112,Car,15.2,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 599 điểm; gap=0.08 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q52,L3,s04f19,1187,Car,13.1,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 1007 điểm; gap=0.19 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q53,L3,s03f20,1169,Car,27.1,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 362 điểm; gap=-0.06 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q54,L3,s03f20,1167,Cyclist,25.8,10% (guideline v1),,dat,,no,snapshot r2_L3_K2; 60 điểm; gap=0.05 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q55,L3,s04f19,1192,Car,20.2,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 323 điểm; gap=0.03 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q56,L3,s04f19,1211,Cyclist,12.3,10% (guideline v1),,dat,,no,snapshot r2_L3_K2; 305 điểm; gap=0.03 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q57,L3,s03f20,1159,Car,29.0,5% (guideline v1),E2,chinh,R-CTP-04,yes,"snapshot r2_L3_K2; 59 điểm; gap=-0.65 m; đã mở overlay camera của frame và đối chiếu LiDAR; E2: |đáy-nền|=0.65 m > 0,30 m; cờ hướng cần TA/TB xác nhận trực tiếp trước Release"
+Q58,L3,s01f10,1128,Car,21.9,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 66 điểm; gap=0.0 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q59,L3,s04f19,1197,Car,18.7,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 256 điểm; gap=0.01 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay
+Q60,L3,s04f43,1139,Car,6.8,5% (guideline v1),,dat,,no,snapshot r2_L3_K2; 1860 điểm; gap=0.01 m; đã mở overlay camera của frame và đối chiếu LiDAR; không có cờ đo được; lớp/hộp ma không thấy bất thường trên overlay

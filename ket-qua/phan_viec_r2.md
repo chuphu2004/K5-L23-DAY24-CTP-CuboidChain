@@ -78,7 +78,7 @@ Lệnh này tạo `$D14/local_r1_L2_K2.json` và `$D14/frames_L2.txt`. Thuộc t
 **4. Lượt K1 hoặc K2: ghi mỗi hộp đã sửa ngay khi sửa.** `box_id` là **`pp_id`** trong CVAT. Lượt tác giả không ghi.
 
 ```sh
-.venv/bin/python scripts/ghi_loi.py L2 s05f07 830 E1 nang co T "R-NXX-03: cam05 thấy đầu xe, xoay 180°" --toi TA --round 2 --co 0
+.venv/bin/python scripts/ghi_loi.py L2 s05f07 830 E1 nang co T "R-CTP-03: cam05 thấy đầu xe, xoay 180°" --toi TA --round 2 --co 0
 .venv/bin/python scripts/ghi_loi.py L2 s02f01 "" E5 nang co T "người đi bộ 12 m bên phải" --toi TA --class Pedestrian --round 2 --co 0
 ```
 

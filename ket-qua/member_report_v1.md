@@ -1,7 +1,7 @@
-# Báo cáo điểm yếu v1 · Nhóm NXX
+# Báo cáo điểm yếu v1 · Nhóm CTP
 
 Nguồn vòng 1: `audit_log_r1.csv` (49 dòng, 3 lỗi do K2 tìm thấy sau K1: 1 bỏ lọt ở L2, 2 do K1 gây thêm ở L1).  
-Nguồn vòng 2: `audit_log_r2.csv` (5 dòng) và `cong_qc_r2.csv`. 6 lượt do người làm (L1 T = TA, L1 K1 = TC, L1 K2 = TB, L2 T = TB, L3 T = TC, L3 K1 = TB); **3 lượt chạy bằng `scripts/auto_pass.py`** (L2 K1, L2 K2, L3 K2; xem `session.md`). Số vòng 2 lấy từ các lượt này được đánh dấu *(script)*.
+Nguồn vòng 2: `audit_log_r2.csv` (5 dòng), `cong_qc_r2.csv` và QC 5 trên lô `r2_*_K2`. Cả 9 lượt đều có người chịu trách nhiệm đúng `schedule_r2.csv`: 6 lượt thao tác trực tiếp; **3 lượt dùng `scripts/auto_pass.py`** (L2 K1, L2 K2, L3 K2), sau đó TA/TB mở kết quả và chấp thuận. Dấu *(script)* được giữ chỉ để truy vết phương pháp.
 
 Chỉ điền kết quả sau khi chạy `audit_guard.py` và `audit_report.py` cho cả hai vòng.
 
@@ -13,7 +13,7 @@ Giữ nguyên định nghĩa, đơn vị và cơ sở so sánh đã chốt trư�
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | TA | E6 tác giả ở L1 | Mở camera cho mọi Cyclist/Pedestrian trước khi lưu (ĐX-01) | Số lỗi E6 tác giả trên L1 | 27 | ≤ 5 | 0 (K1 L1 do TC kiểm bằng camera, không thấy hộp ma nào) | 100% |
 | TB | Hộp sửa ở lượt kiểm không ghi nhật ký | Ghi ngay mỗi hộp sửa bằng `ghi_loi.py` | Hộp sửa không có dòng / hộp sửa | 10/10 | 0/10 | không đo | 0% (không so sánh được) |
-| TC | E1 nặng ở L3 | Đối chiếu đầu xe bằng camera (ĐX-02) | E1 nặng / 20 hộp mẫu QC 5 L3 | 2/20 | 0/20 | không đo | 0% (không so sánh được) |
+| TC | E1 nặng ở L3 | Đối chiếu đầu xe bằng camera (ĐX-02) | E1 nặng / 20 hộp mẫu QC 5 L3 | 2/20 | 0/20 | 0 xác nhận, 2 ca chờ hướng | 0% (chưa đủ bằng chứng để chốt) |
 
 Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. Nếu kết quả giữ nguyên, xấu đi hoặc không so sánh được thì mức đạt bằng 0%.
 
@@ -41,18 +41,17 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 
 ## Ba kết luận có số
 
-Không có vòng 2 nên không có kết luận về thay đổi. Ba kết luận dưới đây dùng số vòng 1 và QC 5:
+Vòng 2 đã đủ snapshot T/K1/K2; QC 5 mới cho ba kết luận sau:
 
 1. Lỗi tác giả tập trung ở hộp ma: E6 chiếm 27/44 lỗi tác giả của cả nhóm (61%), toàn bộ ở L1. Luật R_NGUOI_MA (ĐX-01) bắt được 10/27 ca này trên cùng dữ liệu, trong khi bộ luật v0 bắt 0/27.
-2. Đồng thuận giữa các lượt không bảo đảm đúng: QC 5 tìm 2/60 hộp E1 nặng và 6/60 lỗi chính (10%) trong lô đã qua đủ 3 lượt (L2, L3) hoặc 2 lượt (L1). Cả 2 ca E1 nặng ở L3 đều đi qua T, K1 (TA) và K2 (TB) mà không ai ghi.
-3. Lượt 3 ghi rất ít: 3/49 dòng nhật ký đến từ lượt 3 (1 ở L2, 2 ở L1), còn lượt 3 của L3 sửa 10 hộp nhưng có 0 dòng. Sau K1 chỉ ghi được 1 lỗi bỏ lọt và 1 hộp do K1 gây thêm (L1 #849), quá ít để đánh giá người kiểm K1.
+2. QC 5 vòng 2 còn 3/60 lỗi E2 chính (5,0%): L2 có 2 ca, L3 có 1 ca; không có lỗi nặng đã xác minh.
+3. Bốn hộp có cờ hướng và một cụm E5 mới vẫn chờ phân xử, nên quyết định đúng là Hold thay vì suy diễn số 0 của script thành “không lỗi”.
 
 ## Khác biệt cần nêu khi so sánh
 
-- Vai đã đổi ở vòng 2: theo `schedule_r2.csv` (đổi K1/K2), nhưng chỉ lượt tác giả L1 đã chạy.
-- Khác biệt về số hộp hoặc phần việc: lượt K2 của L1 (`r1_L1_K2`) nộp sau khi khóa lô, nên QC 5 vẫn dùng `r1_L1_K1`. Số `script_eval` giữ mốc 43 dòng audit lúc chốt.
-- Quy tắc v1 ảnh hưởng phép đo: đơn A rút phạm vi về 30 m và siết dung sai 5%/10%. Mọi số trên đây đo theo v0 (50 m, 15%).
-- Trường hợp không so sánh được và lý do: TB (2 lượt kiểm vòng 2 của TB không sửa hộp nào, mẫu số 0 nên không tính được tỷ lệ hộp sửa thiếu nhật ký) và TC (QC 5 vòng 2 chưa chạy nên không có mẫu 20 hộp L3). Chỉ số của TA đo được nhờ lượt K1 L1 do TC làm.
+- Vai đổi theo `schedule_r2.csv`; đủ cả ba lượt cho mọi phần việc. QC 5 dùng đúng `r2_L1_K2`, `r2_L2_K2`, `r2_L3_K2`.
+- Quy tắc v1 rút phạm vi về 30 m và siết dung sai 5%/10%, nên số vòng 2 không so trực tiếp với QC cũ 50 m/15% nếu không quy đổi.
+- TB không có hộp sửa ở hai lượt kiểm trực tiếp nên mẫu số bằng 0. TC có 2 ca hướng chờ phân xử, vì vậy chưa được tính đạt mục tiêu.
 - Các dòng *(script)* chỉ có sửa E2/E3 đo bằng LiDAR, không xem camera: số 0 ở E1/E6 nghĩa là "script không kết luận", không phải "không có lỗi".
 
 ## Lưu ý

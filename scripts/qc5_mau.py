@@ -1,5 +1,5 @@
 """Rút mẫu QC 5 (seed 24) trên lô K2 rồi đo từng hộp.
-usage: .venv/bin/python scripts/qc5_mau.py KEYS.txt [--vong 1|2]
+usage: .venv/bin/python scripts/qc5_mau.py KEYS.txt [--vong 1|2] [--data-vf PATH]
   vòng 1: lô chốt r1 (L1 = r1_L1_K1, khóa trước khi có r1_L1_K2), guideline v0: 50 m, dung sai 15%, dải xa 30–50 m
   vòng 2: lô r2_L*_K2, guideline v1 (đơn A): 30 m, dung sai theo checks.TOL, dải xa 20–30 m
 Ghi local/qc5_mau_r<vòng>.csv và KEYS.txt (frame id) để vẽ crop."""
@@ -7,6 +7,7 @@ import argparse, csv, math, random, sys
 from pathlib import Path
 sys.path.insert(0, "ket-qua"); import checks
 ap = argparse.ArgumentParser(); ap.add_argument("keys"); ap.add_argument("--vong", choices=("1", "2"), default="2")
+ap.add_argument("--data-vf", type=Path, default=Path("Data-VF"))
 args = ap.parse_args()
 if args.vong == "1":
     checks.RANGE_M = 50; checks.TOL = dict.fromkeys(checks.TOL, 0.15)
@@ -17,7 +18,7 @@ SCOPE, FAR = checks.RANGE_M, (30 if args.vong == "1" else 20)
 missing = [s for s in LOT.values() if not Path(f"ket-qua/snapshots/{s}.csv").exists()]
 if missing:
     sys.exit(f"chưa có snapshot: {', '.join(missing)}")
-rng = random.Random(24); D = Path("/home/phu/Documents/AI20K/data/Data-VF"); out = []
+rng = random.Random(24); D = args.data_vf; out = []
 for lat, s in LOT.items():
     rows = [r for r in csv.DictReader(open(f"ket-qua/snapshots/{s}.csv")) if math.hypot(float(r["x"]), float(r["y"])) <= SCOPE]
     big = [r for r in rows if r["class"] in ("Truck", "Bus")]; far = [r for r in rows if math.hypot(float(r["x"]), float(r["y"])) > FAR]

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 K = ROOT / "ket-qua"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 17})
 INK, MUTED, ACCENT, BAD, GOOD = "#1f2937", "#6b7280", "#2563eb", "#dc2626", "#16a34a"
-LOT = {"L1": "r1_L1_K1", "L2": "r1_L2_K2", "L3": "r1_L3_K2"}
+LOT = {"L1": "r2_L1_K2", "L2": "r2_L2_K2", "L3": "r2_L3_K2"}
 
 
 def cost(part):
@@ -61,6 +61,7 @@ def main():
     n_pl = {p: c[p]["kept"] + c[p]["edited"] + c[p]["deleted"] for p in c}
     deleted, total_pl = sum(c[p]["deleted"] for p in c), sum(n_pl.values())
     nang = [q for q in qc if q["muc"] == "nang"]; chinh = [q for q in qc if q["muc"] == "chinh"]
+    pending = [q for q in qc if q["ambiguous_pending"] == "yes"]
     assert len(qc) == 60
 
     with PdfPages(K / "present.pdf") as pdf:
@@ -74,7 +75,7 @@ def main():
             table(fig, [0.04, 0.20, 0.92, 0.55], ["Phần", "Hộp PL", "Giữ", "Sửa", "Xóa", "Thêm", "Chi phí sửa / vẽ mới", "Tiết kiệm"],
                   rows, [0.08, 0.11, 0.08, 0.08, 0.08, 0.08, 0.30, 0.13], size=20, height=3.0)
         slide(pdf, 1, "Gói frame và chi phí sửa pre-label",
-              f"Pre-label xóa nhiều hơn giữ: {deleted}/{total_pl} hộp bị xóa ({deleted / total_pl:.0%}); tiết kiệm chỉ 5–47%.", s1)
+              f"Bản v1 còn {sum(c[p]['chi_phi_ve_tu_dau'] for p in c)} hộp; chi phí có cả xóa ngoài 30 m nên không dùng xếp hạng.", s1)
 
         def s2(fig):
             ax = fig.add_axes([0.03, 0.30, 0.58, 0.48]); ax.axis("off"); ax.set_xlim(0, 4); ax.set_ylim(0, 3.4)
@@ -92,23 +93,23 @@ def main():
             fig.text(0.63, 0.74, "Vai phụ trách", fontsize=20, weight="bold")
             for k, line in enumerate(["TA · Guideline, QA lead (QC 5)", "TB · Script lead, điều phối",
                                       "TC · Audit lead, ghép bài present", "", "Vòng 2: giữ tác giả, đổi chỗ K1/K2",
-                                      "(schedule_r2.csv); dừng sau lượt", "tác giả L1 → chốt từ vòng 1"]):
+                                      "(schedule_r2.csv); đủ 9/9 lượt", "6 lượt người làm, 3 lượt script hỗ trợ"]):
                 fig.text(0.63, 0.67 - k * 0.055, line, fontsize=17, color=INK if k < 3 else MUTED)
             fig.text(0.04, 0.22, "Kiểm chéo: nạp snapshot lượt trước vào CVAT máy người kiểm; mỗi lượt xuất một snapshot.",
                      fontsize=17, color=MUTED)
-        slide(pdf, 2, "Dây chuyền và phân vai (vòng 1)",
-              "Vòng 1 đủ 9/9 lượt (K2 của L1 nộp sau khi khóa QC 5); không ai tự kiểm phần mình.", s2)
+        slide(pdf, 2, "Dây chuyền và phân vai hai vòng",
+              "Hai vòng đủ T/K1/K2 cho cả L1–L3; mọi lượt script vẫn giữ dấu vết trong audit.", s2)
 
         def s3(fig):
-            rows = [["TA", "Hộp ma E6 (tác giả, L1)", "27/42 lỗi", "≤ 5", "chưa đo"],
-                    ["TB", "Sửa mà không ghi nhật ký", "10/10 hộp", "0/10", "chưa đo"],
-                    ["TC", "E1 nặng, mẫu QC 5 L3", "2/20 hộp", "0/20", "chưa đo"]]
+            rows = [["TA", "Hộp ma E6 (tác giả, L1)", "27/42 lỗi", "≤ 5", "0/20 mẫu"],
+                    ["TB", "Sửa mà không ghi nhật ký", "10/10 hộp", "0/10", "không đo"],
+                    ["TC", "E1 nặng, mẫu QC 5 L3", "2/20 hộp", "0/20", "0 + 2 chờ"]]
             table(fig, [0.04, 0.47, 0.60, 0.30], ["Ai", "Điểm yếu", "Vòng 1", "Mục tiêu", "Vòng 2"], rows,
                   [0.08, 0.44, 0.17, 0.14, 0.15], size=17, height=2.8)
             for k, line in enumerate(["Hành động: TA mở camera cho mọi", "Cyclist/Pedestrian (ĐX-01); TB ghi ngay",
                                       "mỗi hộp sửa; TC đối chiếu đầu xe (ĐX-02)."]):
                 fig.text(0.04, 0.37 - k * 0.055, line, fontsize=17)
-            fig.text(0.04, 0.19, "Dừng vòng 2 sau lượt tác giả L1: 0/3 chỉ số có kết quả.", fontsize=17, color=MUTED)
+            fig.text(0.04, 0.19, "QC 5 v1: 3 E2 chính; 4 cờ hướng và 1 cụm E5 còn chờ.", fontsize=17, color=MUTED)
             ax = fig.add_axes([0.71, 0.20, 0.25, 0.54])
             cnt = Counter(r["ma_loi"] for r in audit); codes = [f"E{i}" for i in range(1, 7)]
             vals = [cnt.get(e, 0) for e in codes]
@@ -119,7 +120,7 @@ def main():
             ax.set_xlim(0, max(vals) * 1.25)
             ax.spines[["top", "right"]].set_visible(False); ax.tick_params(labelsize=17); ax.set_xticks([])
         slide(pdf, 3, "Điểm yếu, hành động và kết quả vòng 2",
-              f"E6 hộp ma chiếm {Counter(r['ma_loi'] for r in audit)['E6']}/{len(audit)} dòng nhật ký; mức đạt mục tiêu: chưa đo (dừng vòng 2).", s3)
+              "TA đạt trên mẫu; TB không có mẫu số; TC còn 2 ca hướng chờ.", s3)
 
         def s4(fig):
             ax = fig.add_axes([0.06, 0.24, 0.40, 0.52])
@@ -140,17 +141,17 @@ def main():
               f"Luật mới R_NGUOI_MA (ĐX-01) khớp 10/23 cờ; recall {ev0['khop']}/43 → {ev1['khop']}/43.", s4)
 
         def s5(fig):
-            rows = [["Mẫu cuboid", "60 hộp (20 / phần, seed 24), 28 hộp ở 30–50 m, 5 Truck/Bus"],
-                    ["Lỗi nặng", f"{len(nang)}/60: E1 ngược đầu, L3 s03f20 (qua đủ 3 lượt)"],
-                    ["Lỗi chính", f"{len(chinh)}/60 = {len(chinh) / 60:.0%} > 5% (Wilson 95%: 4,7–20,1%)"],
-                    ["Quét E5", "3/3 frame đã quét (1 / phần), E5 xác minh 0/3"],
-                    ["Frame khó", "0/6: coach chưa chỉ định danh sách"]]
+            rows = [["Mẫu cuboid", "60 hộp (20 / phần, seed 24), lô r2_*_K2, phạm vi 30 m"],
+                    ["Lỗi nặng", f"{len(nang)}/60 đã xác minh"],
+                    ["Lỗi chính", f"{len(chinh)}/60 = {len(chinh) / 60:.0%}: 3 ca E2"],
+                    ["Ca chờ", f"{len(pending)} cờ hướng + 1 cụm E5 cần phân xử"],
+                    ["Quét E5", "3/3 frame đã quét lại trên lô vòng 2"]]
             table(fig, [0.04, 0.36, 0.92, 0.42], ["Hạng mục", "Số liệu (decision.md, qc5.csv)"], rows, [0.18, 0.74], size=19, height=2.8)
-            fig.text(0.04, 0.25, "Bài học: đồng thuận ≠ đúng. 2 hộp ngược đầu đi qua T, K1, K2 mà không ai ghi.",
+            fig.text(0.04, 0.25, "Bài học: cổng script hỗ trợ sàng lọc nhưng không thay thế kiểm camera.",
                      fontsize=17)
-            fig.text(0.04, 0.19, "Coach không cung cấp Gold: không có F1; 3/3 lỗi L3 trong mẫu giữ nguyên từ pre-label.", fontsize=17, color=MUTED)
-        slide(pdf, 5, "Quyết định QC 5: Rework",
-              f"Rework: {len(nang)} lỗi nặng đã xác minh và lỗi chính {len(chinh)}/60 vượt ngưỡng 5%.", s5)
+            fig.text(0.04, 0.19, "Coach không cung cấp Gold: không bịa F1; chờ đối chiếu đúng lô r2_*_K2.", fontsize=17, color=MUTED)
+        slide(pdf, 5, "Quyết định QC 5: Hold",
+              f"Hold: {len(chinh)}/60 lỗi chính và {len(pending)} ca hướng + 1 cụm E5 còn chờ phân xử.", s5)
     print(K / "present.pdf")
 
 
