@@ -1,4 +1,8 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s01f33,833,Truck,TB,TC,2,E3,chinh,co,T,"dài 4,2→6,8 m, tâm dời 1,5 m: hộp không ôm hết thân xe tải ở Top"
+1,L2,s01f33,833,Truck,TB,TC,2,E2,chinh,co,T,"đáy cao hơn nền 0,44 m ở Side"
+1,L2,s05f07,830,Car,TB,TC,2,E4,chinh,co,PL,"xe tải dài 8,6 m, cao 2,9 m (>5,3 m) bị gán Car; sửa lớp và kích thước"
+1,L2,s05f07,,Cyclist,TB,TC,2,E5,nang,co,PL,người đi xe đạp 11 m bên trái chưa có hộp
 1,L1,s01f43,38904,Cyclist,TA,TB,2,E1,nang,co,T,R-NXX-03: lech huong 180 deg
 1,L1,s01f43,38887,Car,TA,TB,2,E2,chinh,co,T,R-NXX-04: lech day 0.23 m
 1,L1,s01f43,38888,Car,TA,TB,2,E2,chinh,co,T,R-NXX-04: lech day 0.83 m
@@ -41,3 +45,4 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L1,s04f05,39033,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
 1,L1,s04f05,39034,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
 1,L1,s04f10,,Bus,TA,TB,2,E5,nang,co,T,R-NXX-02: bo sung vat thieu tai 27.3 m
+1,L2,s05f07,10812,Truck,TB,TA,3,E1,nang,co,PL,"R-NXX-03: cam09 thấy đầu xe tải (cabin, lưới tản nhiệt) nhưng +X chỉ ra xa ego, yaw 91° lệch 180° so với 10800/10803 cùng làn (~270°); có từ pre-label (830, yaw 87°), T và K1 giữ nguyên"

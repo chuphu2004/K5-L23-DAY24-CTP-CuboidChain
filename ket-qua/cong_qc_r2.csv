@@ -1,0 +1,4 @@
+lat,luot,nguoi,frame,box_id,luat,quyet_dinh,ly_do
+L1,1,TA,s01f43,39282,R_SIZE,da_sua,"(r1 #849) Cyclist cao 2,73 m (> 2,0 m Bảng 4.3): đặt l 1,80, w 0,70, h 1,58 theo cụm điểm, đáy về nền -1,33 m; hết cờ R_SIZE"
+L1,1,TA,s01f43,39282,R_DAY,giu_ly_do,"(r1 #849) 9 điểm ngay dưới hộp (-0,98 m) là thân xe đạp, bánh bị bụi cây che; nền quanh hộp 2 m là -1,33 m = đáy hộp. Cờ nhầm của cách đo ĐX-03 khi dưới hộp không có điểm nền"
+L1,1,TA,s01f43,39289,R_NGUOI_MA,giu_ly_do,"(r1 #927) cam01: người áo tối đứng cạnh người áo đỏ đi xe đạp (hộp 860), cao 1,72 m trên nền; vòng quanh hộp nhiều điểm do bãi xe đạp và hộp 860 sát bên. Pedestrian đúng"

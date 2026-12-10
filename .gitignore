@@ -4,6 +4,7 @@
 /submission/
 /snapshots/
 /results/
+/out/
 /.venv/
 __pycache__/
 .DS_Store

@@ -13,27 +13,67 @@
 | R_NGUOC_DAU | E1 | Ngược đầu so với ≥ 2 xe cùng hướng trong 10 m | > 150° |
 | R_TRUNG | E6 | Chồng hộp khác | BEV-IoU > 0,3 |
 | R_MA_MAT_DAT | E6 | Mọi điểm trong hộp sát mặt đường | ≤ 0,3 m |
+| R_NGUOI_MA (ĐX-01) | E6 | Cyclist/Pedestrian chồng hộp xe, hoặc vòng 0,3–1,0 m quanh hộp nhiều điểm hơn trong hộp (khối bụi, hàng rào) | ≥ 5 điểm trong hộp |
+
+Đổi sau vòng 1: R_DAY đo nền bằng điểm ngay dưới hộp, thiếu thì lấy vòng 4 m (ĐX-03); đơn A: phạm vi 30 m, R_SIZE dung sai 5% xe / 10% người (`RANGE_M`, `TOL` trong `checks.py`).
 
 ## Vòng 1 · Tổng và theo mã lỗi
 
-| Mã | Khớp | Audit đối chiếu được | Recall | Cờ | Precision |
-| --- | --- | --- | --- | --- | --- |
-| Tổng | | | | | |
+Cùng cơ sở: 6 snapshot `r1_L*_T`, `r1_L*_K1`, phạm vi 50 m, dung sai 15%, 43 dòng audit đối chiếu được (4 dòng E5 nằm ngoài phép đo vì không có hộp). Cột "v0" là bộ luật lúc chạy vòng 1 (`script_eval_r1.json`); cột "v1" là bộ luật sau ĐX-01/ĐX-03 trên đúng dữ liệu đó (`script_eval_r1_luat_v1.json`).
+
+| Mã | Audit | Khớp v0 | Recall v0 | Cờ v0 | Precision v0 | Khớp v1 | Recall v1 | Cờ v1 | Precision v1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E1 | 6 | 1 | 1/6 = 0,167 | 23 | 1/23 = 0,043 | 1 | 1/6 = 0,167 | 25 | 1/25 = 0,040 |
+| E2 | 4 | 2 | 2/4 = 0,50 | 76 | 2/76 = 0,026 | 1 | 1/4 = 0,25 | 51 | 1/51 = 0,020 |
+| E3 | 4 | 0 | 0/4 = 0 | 17 | 0/17 = 0 | 0 | 0/4 = 0 | 17 | 0/17 = 0 |
+| E4 | 2 | 0 | 0/2 = 0 | 0 | null (không luật nào cờ E4) | 0 | 0/2 = 0 | 0 | null |
+| E6 | 27 | 0 | 0/27 = 0 | 2 | 0/2 = 0 | 10 | 10/27 = 0,37 | 23 | 10/23 = 0,435 |
+| **Tổng** | **43** | **3** | **3/43 = 0,07** | **118** | **3/118 = 0,025** | **12** | **12/43 = 0,28** | **116** | **12/116 = 0,103** |
+
+Precision là cận dưới. E5 không đo được bằng luật trên hộp có sẵn (cần quét cụm điểm, xem `qc5-frames.csv`).
 
 Ghi `null` khi mẫu số bằng 0 và nêu lý do.
 
 ## Theo luật
 
-| Luật | Số cờ | Cờ khớp audit | Precision |
-| --- | --- | --- | --- |
+| Luật | Số cờ v0 | Khớp v0 | Precision v0 | Số cờ v1 | Khớp v1 | Precision v1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R_DAY | 76 | 2 | 0,026 | 51 | 1 | 0,020 |
+| R_SIZE | 17 | 0 | 0 | 17 | 0 | 0 |
+| R_PTS | 0 | 0 | null (không cờ) | 0 | 0 | null |
+| R_HUONG_TRUC | 14 | 1 | 0,071 | 16 | 1 | 0,062 |
+| R_NGUOC_DAU | 11 | 1 | 0,091 | 11 | 1 | 0,091 |
+| R_TRUNG | 0 | 0 | null (không cờ) | 0 | 0 | null |
+| R_MA_MAT_DAT | 2 | 0 | 0 | 0 | 0 | null |
+| R_NGUOI_MA | — | — | — | 23 | 10 | 0,435 |
+
+Với ngưỡng đơn A (30 m không áp khi đo vòng 1; chỉ đổi dung sai 5%/10%): R_SIZE tăng lên 48 cờ, khớp 1 E3; tổng 147 cờ, khớp 13, recall 13/43 = 0,30, precision 13/147 = 0,088.
+
+### Nhận xét
+
+- **R_NGUOI_MA bắt tốt nhất**: 10/23 cờ là hộp ma Cyclist/Pedestrian mà nhật ký xác nhận (cây, bụi, hàng rào, thân ô tô). Lỗi hay gặp nhất vòng 1 (E6: 27/43) trước đó không luật nào bắt được.
+- **R_DAY cờ nhầm nhiều nhất** (76 rồi 51 cờ, khớp 1–2). Đo nền bằng điểm dưới hộp giảm 25 cờ nhưng gặp ca mới: dưới hộp không có điểm nền thì luật lấy nhầm thân xe làm nền. Một phần cờ không khớp là lỗi thật người bỏ sót: QC 5 xác minh 3 ca đáy lệch > 0,3 m trong các hộp R_DAY từng cờ (s01f10 #941, s05f07 #39270, s03f20 #982).
+- **R_SIZE** (dung sai 15%) không khớp ca E3 nào: 4 lỗi E3 trong nhật ký đều nằm trong khoảng Bảng 4.3 ± 15% (lệch so với vật, không lệch so với bảng).
+- **Không có luật cho E4**: 2 ca sai lớp cần camera hoặc tỉ lệ kích thước giữa các lớp.
 
 ## Ví dụ
 
-- Cờ đúng (≤ 3): frame, ID, luật, số đo.
-- Cờ nhầm (≤ 2): frame, ID, luật, vì sao nhầm.
-- Luật chưa có ca thật: ghi số ca có thật, minh họa bằng ca tự tạo (`tests/test_checks_nhom.py`), tách khỏi số đo.
+Cờ đúng (khớp nhật ký):
+1. `r1_L1_T` s02f45 #38922 Cyclist, R_NGUOI_MA: hộp trong bụi hoa, vòng quanh hộp nhiều điểm hơn trong hộp; K1 xóa (E6).
+2. `r1_L1_T` s01f43 #38888 Car, R_DAY: đáy lệch 0,83 m so với nền; K1 sửa (E2).
+3. `r1_L2_K1` s05f07 #10812 Truck, R_NGUOC_DAU + R_HUONG_TRUC: yaw 91° ngược hai xe cùng làn (~270°); K2 quay 180° (E1 nặng).
+
+Cờ nhầm (đã mở camera và điểm):
+1. `r2_L1_T` s01f43 #39282 Cyclist, R_DAY: 9 điểm dưới hộp là thân xe đạp (bánh bị bụi cây che), luật lấy làm nền; nền thật quanh hộp bằng đáy hộp.
+2. `r2_L1_T` s01f43 #39289 Pedestrian, R_NGUOI_MA: người đứng sát bãi xe đạp và hộp Cyclist 860, nên vòng quanh nhiều điểm; Pedestrian đúng trên cam01.
+
+Luật chưa có ca thật: R_TRUNG (0 cờ) và R_PTS (0 cờ); minh họa bằng cảnh tự tạo trong `tests/test_checks_nhom.py`.
 
 ## Vòng 2 · Cổng QC
 
+Nhóm dừng sau lượt tác giả L1 của vòng 2 (quyết định chốt từ kết quả vòng 1), nên chỉ có một lần chạy cổng.
+
 | Phần việc | Cờ trước chuyền | Đã sửa | Giữ lại + lý do |
 | --- | --- | --- | --- |
+| L1 (lượt T, `r2_L1_T`) | 3 | 1 (R_SIZE #39282) | 2, lý do trong `cong_qc_r2.csv` (2 cờ nhầm ở trên) |
+| L2, L3 | không chạy | — | — |

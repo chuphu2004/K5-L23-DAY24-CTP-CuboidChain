@@ -12,7 +12,7 @@
 | Trách nhiệm | Thành viên |
 | --- | --- |
 | Guideline và mã lỗi | TA |
-| Gom audit và snapshot | TC |
+| Gom audit và snapshot; ghép `present.pdf` | TC |
 | Sprint script | TB |
 | Nghiệm thu QC 5 | TA |
 

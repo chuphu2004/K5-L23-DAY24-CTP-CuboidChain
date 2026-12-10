@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | 1 | TA | Guideline owner, QA lead |
 | 2 | TB | Script lead, điều phối |
-| 3 | TC | Audit lead |
+| 3 | TC | Audit lead, ghép `present.pdf` |
 
 ## Phần việc vòng 1
 
@@ -19,7 +19,7 @@
 | --- | --- | --- | --- | --- | --- |
 | L1 | s04f10 s03f42 s01f43 s04f05 s02f45 s05f48 | TA | TB | TC | 56 |
 | L2 | s04f55 s05f07 s02f01 s01f33 s03f10 s02f31 | TB | TC | TA | 14 |
-| L3 | s05f53 s02f39 s01f10 s04f43 s03f20 s04f19 | TC | TA | TB | |
+| L3 | s05f53 s02f39 s01f10 s04f43 s03f20 s04f19 | TC | TA | TB | 55 |
 
 Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 185 hộp).
 
@@ -28,3 +28,31 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - Đơn đổi yêu cầu coach công bố:
 - Đề xuất đã duyệt áp dụng vào guideline v1:
 - Lịch vòng 2: `schedule_r2.csv` (giữ T và frame, đổi chỗ K1/K2)
+
+## Ghi chú quy trình vòng 1
+
+- L1 lượt tác giả: sau khi TA lưu, nhóm dùng script đối chiếu camera để sửa thêm 19 hộp (5 ngược đầu, 9 đáy, 1 lớp, 1 kích thước, xóa 2, thêm 2) trước khi xuất `r1_L1_T.csv`. Vì vậy số lỗi K1 tìm được ở L1 có thể thấp hơn các phần khác.
+- Kiểm chéo không sang máy tác giả: người kiểm nạp snapshot của lượt trước vào task CVAT trên máy mình. L3 lượt K1 (TA): task 57 nạp từ `r1_L3_T.csv`, khớp 110/110 hộp. Thuộc tính `pp_id` giữ ID hộp trong snapshot nguồn để ghi `box_id` của nhật ký.
+- Lượt 3 của L2 (TA, K2): task 58 nạp từ `r1_L2_K1.csv` (65/65 hộp), sửa 1 hộp → `r1_L2_K2.csv`.
+
+## Chốt vòng 1
+
+- Đủ lượt: L2 và L3 có T, K1, K2. **L1 thiếu lượt 3 (K2 = TC)**: chưa có `r1_L1_K2.csv` lúc chốt, nhóm bỏ qua lượt này. Vòng 2 của L1 bắt đầu từ `r1_L1_K1.csv`.
+- Nhật ký `audit_log_r1.csv`: 47 dòng (TB 42 · TC 4 · TA 1).
+- `script_eval` vòng 1 (`script_eval_r1.json`, cờ ở `script_flags_r1.csv`): 118 cờ, 43 lỗi đo được, khớp 3 → recall 0,07, precision tối thiểu 0,025. R_DAY chiếm 76/118 cờ, chỉ khớp 2. Không luật nào bắt E6 (27 lỗi hộp ma trong nhật ký).
+
+## Chuẩn bị vòng 2
+
+- Coach duyệt cả 3 đề xuất ĐX-01 (R-NXX-07, hộp ma), ĐX-02 (R-NXX-03, hướng đầu xe), ĐX-03 (R-NXX-04, đo đáy). Khách ra **đơn A**: thêm ĐX-04 (phạm vi 30 m, dung sai kích thước 5% xe / 10% người và xe đạp). Cả 4 ở `cr_form.csv`, đã áp vào `guideline_v1.md`.
+- `checks.py` cho vòng 2: `RANGE_M = 30`, R_SIZE dung sai theo đơn A, R_DAY đo nền ngay dưới hộp (ĐX-03), luật mới R_NGUOI_MA (ĐX-01). Đo lại trên bộ vòng 1 (50 m): recall 0,07 → 0,30, precision tối thiểu 0,025 → 0,088; R_NGUOI_MA khớp 10/23 cờ.
+- Nhật ký vòng 2: `scripts/ghi_loi.py ... --round 2 --co <luật|0>` điền cột `co_bi_script_co`.
+- L1 vòng 2, lượt tác giả (TA): task 59 nạp từ `r1_L1_K1.csv` (64/64 hộp, 40 hộp trong 30 m). Cổng QC trước khi sửa: 3 cờ.
+- `schedule_r2.csv` sinh bằng `session.py --round 2` (cùng SHA256 frame): giữ tác giả, đổi chỗ K1/K2. L1: TA/TC/TB · L2: TB/TA/TC · L3: TC/TB/TA.
+- L1 vòng 2 lượt tác giả xong: `r2_L1_T.csv` (64 hộp, 40 trong 30 m). Cổng QC: 2 cờ còn lại có lý do trong `cong_qc_r2.csv`. Chuyển cho TC (K1).
+
+## Chốt dự án từ kết quả vòng 1
+
+- Nhóm dừng vòng 2 sau lượt tác giả L1 (`r2_L1_T.csv`). Không có `r2_L*_K1/K2`, `r2_L2_T`, `r2_L3_T` và `audit_log_r2.csv` trống.
+- QC 5 (`qc5.csv`, `qc5-frames.csv`, `decision.md`) chạy trên lô cuối vòng 1: `r1_L1_K1`, `r1_L2_K2`, `r1_L3_K2`, guideline v0. Quyết định: **Rework** (2 E1 nặng ở L3; lỗi chính 6/60).
+- `script_report.md` so bộ luật v0 và v1 trên cùng dữ liệu vòng 1: recall 3/43 → 12/43, precision tối thiểu 3/118 → 12/116.
+- `gold_report.md` cần số Coach công bố ở T8, chưa điền.

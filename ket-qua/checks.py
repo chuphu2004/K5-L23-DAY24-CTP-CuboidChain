@@ -11,6 +11,8 @@ import sys
 import numpy as np
 
 FIELDS = "frame,id,class,x,y,z,l,w,h,yaw,occluded".split(",")
+RANGE_M = 30  # Đơn A (vòng 2): phạm vi 30 m; vòng 1 dùng 50 m
+TOL = {"Car": 0.05, "Truck": 0.05, "Bus": 0.05, "Cyclist": 0.10, "Pedestrian": 0.10}  # Đơn A
 SIZES = {
     "Car": ((3.8, 5.3), (1.7, 2.1), (1.4, 2.1)),
     "Truck": ((2.0, 16.0), (1.5, 2.6), (0.8, 4.1)),
@@ -38,8 +40,13 @@ class Context:
                            & (abs(z - box["z"]) <= box["h"] / 2)]
 
     def ground_z(self, box):
+        """Mặt đường ngay dưới hộp (ĐX-03); thiếu điểm dưới hộp thì lấy vòng 4 m quanh hộp."""
         u, v = self.footprint(box)
         l, w = box["l"] / 2, box["w"] / 2
+        bottom, z = box["z"] - box["h"] / 2, self.points[:, 2]
+        under = z[(u <= l) & (v <= w) & (z < bottom + 1.0) & (z > bottom - 1.2)]
+        if len(under) >= 8:
+            return float(np.percentile(under, 3))
         z = self.points[(u <= l + 4) & (v <= w + 4) & ((u > l) | (v > w)), 2]
         if len(z) < 12:
             return None
@@ -49,7 +56,8 @@ class Context:
         return ground
 
     def size_range(self, cls):
-        return tuple((low * 0.85, high * 1.15) for low, high in SIZES[cls])
+        tol = TOL[cls]
+        return tuple((low * (1 - tol), high * (1 + tol)) for low, high in SIZES[cls])
 
     def neighbors(self, box, radius):
         return [other for other in self.boxes if other["id"] != box["id"]
@@ -107,16 +115,29 @@ def rule_huong_truc(box, ctx):
 
 
 def rule_nguoc_dau(box, ctx):
-    """E1 ngược đầu: ≥2 xe trong 10 m cùng hướng với nhau (≤30°) mà hộp này cùng trục nhưng ngược đầu (>150°).
-    Làn ngược chiều cũng thỏa điều kiện: đây là cờ để mở camera, không phải kết luận."""
+    """E1 ngược đầu: cụm đồng thuận ≥2 xe trong 10 m có hướng lệch nhau ≤30°,
+    còn hộp này cùng trục nhưng ngược đầu (>150°). Bỏ qua khi hai cụm lớn nhất hòa nhau.
+    Làn ngược chiều vẫn có thể tạo cờ: đây là cờ để mở camera, không phải kết luận."""
     if box["cls"] not in VEHICLES:
         return []
     others = [o for o in ctx.neighbors(box, 10.0) if o["cls"] in VEHICLES]
     if len(others) < 2:
         return []
-    ref = others[0]["yaw"]
-    if any(angle_diff(o["yaw"], ref) > math.radians(30) for o in others):
+    tolerance = math.radians(30)
+    clusters = []
+    for candidate in others:
+        cluster = [o for o in others if angle_diff(o["yaw"], candidate["yaw"]) <= tolerance]
+        signature = frozenset(o["id"] for o in cluster)
+        if signature and all(signature != seen[0] for seen in clusters):
+            clusters.append((signature, cluster))
+    clusters.sort(key=lambda item: len(item[1]), reverse=True)
+    if len(clusters[0][1]) < 2:
         return []
+    if len(clusters) > 1 and len(clusters[0][1]) == len(clusters[1][1]):
+        return []
+    consensus = clusters[0][1]
+    ref = math.atan2(sum(math.sin(o["yaw"]) for o in consensus),
+                     sum(math.cos(o["yaw"]) for o in consensus))
     return ["E1"] if angle_diff(box["yaw"], ref) > math.radians(150) else []
 
 
@@ -149,6 +170,24 @@ def rule_ma_mat_dat(box, ctx):
     return ["E6"] if pts[:, 2].max() - ground <= 0.3 else []
 
 
+def rule_nguoi_ma(box, ctx):
+    """E6 (ĐX-01): Cyclist/Pedestrian dính vào thân xe khác, hoặc nằm trong một khối dài (bụi, hàng rào):
+    vòng 0,3–1,0 m quanh hộp ở cùng độ cao có nhiều điểm hơn trong hộp."""
+    if box["cls"] not in ("Cyclist", "Pedestrian"):
+        return []
+    if any(o["cls"] in VEHICLES and bev_iou(box, o) > 0 for o in ctx.neighbors(box, 6)):
+        return ["E6"]
+    ground = ctx.ground_z(box)
+    if ground is None:
+        return []
+    u, v = ctx.footprint(box)
+    l, w, z = box["l"] / 2, box["w"] / 2, ctx.points[:, 2]
+    band = (z > ground + 0.3) & (z < ground + 2.0)
+    inside = np.count_nonzero(band & (u <= l) & (v <= w))
+    ring = np.count_nonzero(band & (u <= l + 1.0) & (v <= w + 1.0) & ((u > l + 0.3) | (v > w + 0.3)))
+    return ["E6"] if inside >= 5 and ring > inside else []
+
+
 def load_snapshot(path):
     boxes = {}
     seen = set()
@@ -166,7 +205,7 @@ def load_snapshot(path):
                     or row["occluded"] not in {"0", "1"}):
                 raise ValueError(f"{path}:{reader.line_num}: hộp không hợp lệ hoặc trùng ID")
             seen.add(key)
-            if math.hypot(box["x"], box["y"]) <= 50:
+            if math.hypot(box["x"], box["y"]) <= RANGE_M:
                 boxes.setdefault(f, []).append(dict(box, frame=f, id=ident, cls=row["class"],
                                                     occluded=row["occluded"] == "1"))
     return boxes
