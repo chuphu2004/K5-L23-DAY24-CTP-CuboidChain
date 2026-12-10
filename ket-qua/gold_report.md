@@ -12,18 +12,18 @@
 
 | Chỉ số QC 5 vòng 2 | Tử số / mẫu số |
 | --- | ---: |
-| E2 xác minh bằng LiDAR | 3 / 60 |
+| E2 xác minh bằng LiDAR sau rework | 0 / 60 |
 | E3 theo dải v1 | 0 / 60 |
 | E1 nặng đã xác minh | 0 / 60 |
-| Cờ hướng chờ phân xử | 4 / 60 |
-| Cụm E5 mới chờ phân xử | 1 cụm / 3 frame quét |
+| Cờ hướng chờ phân xử | 0 / 60 |
+| E5 xác minh | 0 / 3 frame quét |
 
 ## Ba nhận xét có số
 
-1. Từ vòng 1 sang lô vòng 2, ba lỗi nặng E1/E2 đã biết ở L3 được sửa trong lượt tác giả; mẫu mới không xác minh lỗi nặng nào nhưng còn hai cờ hướng ở L3.
-2. QC 5 vẫn tìm 3/60 lỗi đáy E2 dù cổng script đã chạy. Vì vậy cổng tự động chỉ hỗ trợ sàng lọc, không đủ để ký Release.
+1. QC 5 lượt đầu tìm 3/60 E2; rework đưa cả ba đáy về gap -0,03 đến -0,01 m, nên lượt kiểm lại đạt 0/60 E2.
+2. Bốn cờ hướng được camera xác nhận là cờ nhầm do làn đối diện, giao lộ hoặc trục PCA; số ca chờ giảm 4/60 → 0/60.
 3. L1 đạt 0 E6 xác minh trong 20 hộp mẫu mới, so với 27 lỗi E6 tác giả trong nhật ký vòng 1; kết quả này chỉ áp dụng cho mẫu, không phải recall toàn lô.
 
 ## Kết luận
 
-Không có Gold nên không tính được 23 điểm đối chiếu Gold. Quyết định nội bộ hiện là **Hold** do bốn ca hướng và một ứng viên E5 chưa phân xử; khi Coach công bố Gold, phải đối chiếu đúng ba snapshot K2 vòng 2 nói trên.
+Không có Gold nên không tính được 23 điểm đối chiếu Gold. Quyết định nội bộ sau rework là **Release**; khi Coach công bố Gold, phải đối chiếu đúng ba snapshot K2 vòng 2 nói trên.

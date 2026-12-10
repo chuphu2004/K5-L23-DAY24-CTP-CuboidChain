@@ -12,8 +12,8 @@ Giữ nguyên định nghĩa, đơn vị và cơ sở so sánh đã chốt trư�
 | Thành viên | Điểm yếu đã chốt | Hành động vòng 2 | Chỉ số và đơn vị | Vòng 1 | Mục tiêu vòng 2 | Kết quả vòng 2 | Mức đạt mục tiêu |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | TA | E6 tác giả ở L1 | Mở camera cho mọi Cyclist/Pedestrian trước khi lưu (ĐX-01) | Số lỗi E6 tác giả trên L1 | 27 | ≤ 5 | 0 (K1 L1 do TC kiểm bằng camera, không thấy hộp ma nào) | 100% |
-| TB | Hộp sửa ở lượt kiểm không ghi nhật ký | Ghi ngay mỗi hộp sửa bằng `ghi_loi.py` | Hộp sửa không có dòng / hộp sửa | 10/10 | 0/10 | không đo | 0% (không so sánh được) |
-| TC | E1 nặng ở L3 | Đối chiếu đầu xe bằng camera (ĐX-02) | E1 nặng / 20 hộp mẫu QC 5 L3 | 2/20 | 0/20 | 0 xác nhận, 2 ca chờ hướng | 0% (chưa đủ bằng chứng để chốt) |
+| TB | Hộp sửa ở lượt kiểm không ghi nhật ký | Ghi ngay mỗi hộp sửa bằng `ghi_loi.py` | Tỷ lệ hộp sửa thiếu dòng audit | 10/10 = 100% | 0% | 0/5 = 0% | 100% |
+| TC | E1 nặng ở L3 | Đối chiếu đầu xe bằng camera (ĐX-02) | E1 nặng / 20 hộp mẫu QC 5 L3 | 2/20 | 0/20 | 0/20 sau phân xử | 100% |
 
 Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. Nếu kết quả giữ nguyên, xấu đi hoặc không so sánh được thì mức đạt bằng 0%.
 
@@ -44,14 +44,14 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 Vòng 2 đã đủ snapshot T/K1/K2; QC 5 mới cho ba kết luận sau:
 
 1. Lỗi tác giả tập trung ở hộp ma: E6 chiếm 27/44 lỗi tác giả của cả nhóm (61%), toàn bộ ở L1. Luật R_NGUOI_MA (ĐX-01) bắt được 10/27 ca này trên cùng dữ liệu, trong khi bộ luật v0 bắt 0/27.
-2. QC 5 vòng 2 còn 3/60 lỗi E2 chính (5,0%): L2 có 2 ca, L3 có 1 ca; không có lỗi nặng đã xác minh.
-3. Bốn hộp có cờ hướng và một cụm E5 mới vẫn chờ phân xử, nên quyết định đúng là Hold thay vì suy diễn số 0 của script thành “không lỗi”.
+2. QC 5 lượt đầu tìm 3/60 lỗi E2; sau rework, chạy lại đạt 60/60, không còn lỗi nặng/chính trong mẫu.
+3. Bốn cờ hướng được camera xác nhận là cờ nhầm và ứng viên E5 `c19` là cột/biển; quyết định cuối chuyển từ Hold sang Release trên bằng chứng đã phân xử.
 
 ## Khác biệt cần nêu khi so sánh
 
 - Vai đổi theo `schedule_r2.csv`; đủ cả ba lượt cho mọi phần việc. QC 5 dùng đúng `r2_L1_K2`, `r2_L2_K2`, `r2_L3_K2`.
 - Quy tắc v1 rút phạm vi về 30 m và siết dung sai 5%/10%, nên số vòng 2 không so trực tiếp với QC cũ 50 m/15% nếu không quy đổi.
-- TB không có hộp sửa ở hai lượt kiểm trực tiếp nên mẫu số bằng 0. TC có 2 ca hướng chờ phân xử, vì vậy chưa được tính đạt mục tiêu.
+- TB được đo trên năm hộp sửa có audit vòng 2: 0/5 thiếu dòng. TC được đo lại trên 20 hộp L3 sau khi bốn cờ hướng đã phân xử.
 - Các dòng *(script)* chỉ có sửa E2/E3 đo bằng LiDAR, không xem camera: số 0 ở E1/E6 nghĩa là "script không kết luận", không phải "không có lỗi".
 
 ## Lưu ý

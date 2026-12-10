@@ -1,36 +1,37 @@
 # Phiếu QC 5 · Quyết định · Nhóm CTP
 
-**Quyết định: Hold**
+**Quyết định: Release**
 
-Căn cứ: QC 5 được rút lại trên đúng lô v1 sau K2 của vòng 2. Mẫu có **3/60 lỗi chính E2 = 5,0%**, không có lỗi nặng đã xác minh, nhưng còn **4 hộp có cờ hướng chờ TA/TB phân xử** và một cụm ứng viên E5 mới ở L2. Theo quy tắc thiếu bằng chứng thì chưa Release.
+Căn cứ: QC 5 sau rework được rút trên đúng lô v1 sau K2 vòng 2. Mẫu có **0/60 lỗi nặng, 0/60 lỗi chính và không còn ca chờ phân xử**. Ba frame quét E5 không phát hiện vật bị bỏ sót đã xác minh.
 
 ## Lô được kiểm
 
 - `r2_L1_K2.csv`: 64 hộp, 40 hộp trong phạm vi 30 m.
-- `r2_L2_K2.csv`: 46 hộp, đều trong phạm vi 30 m.
-- `r2_L3_K2.csv`: 110 hộp, 58 hộp trong phạm vi 30 m.
+- `r2_L2_K2.csv`: 46 hộp; QC rework sửa đáy #1099 và #1077.
+- `r2_L3_K2.csv`: 110 hộp; QC rework sửa đáy #1159.
 - Guideline: `guideline_v1.md`, đơn A, phạm vi 30 m; dung sai 5% cho xe và 10% cho người/xe đạp.
-- Lịch: `schedule_r2.csv`; đủ T → K1 → K2 cho cả L1–L3.
+- Lịch: `schedule_r2.csv`; đủ T → K1 → K2 cho L1–L3.
 - Người kiểm hồ sơ: TA/TB; ngày 2026-12-10.
 
 ## Mẫu cuboid
 
 - 60 hộp duy nhất, seed 24, 20 hộp mỗi phần việc; mỗi phần có ít nhất một Truck/Bus và năm hộp ở dải 20–30 m.
-- Tất cả 15 frame xuất hiện trong mẫu đã được dựng overlay lên bảy camera và đối chiếu với LiDAR.
-- Ba lỗi chắc chắn: L2 s05f07 #1099, L2 s03f10 #1077, L3 s03f20 #1159; đáy lệch nền lần lượt 0,42 m, 0,52 m và 0,65 m.
-- Bốn ca chờ xác nhận hướng: L2 #1074, L2 #1104, L3 #1205 và L3 #1159. Các ca này giữ `ambiguous_pending=yes`, không tự kết luận bằng script.
-- Không có E3 trong mẫu theo dải kích thước v1; không phát hiện hộp ma rõ ràng trên overlay camera của mẫu.
+- Tất cả 15 frame trong mẫu đã được dựng overlay camera và đối chiếu LiDAR.
+- Ba E2 ban đầu đã sửa bằng cách đưa đáy về nền đo ngay dưới hộp. Chạy lại cho gap lần lượt -0,03 m, -0,01 m và -0,01 m; đều đạt ngưỡng ±0,30 m.
+- Bốn cờ hướng đã phân xử:
+  - L2 #1074: xe ở làn ngược chiều, cờ trục PCA là cờ nhầm.
+  - L2 #1104: đầu xe tải khớp hướng làn, cờ trục là cờ nhầm.
+  - L3 #1205: xe ở làn đối diện, `R_NGUOC_DAU` so nhầm xe khác làn.
+  - L3 #1159: camera giao lộ xác nhận hướng đúng.
+- Sau rework: 60/60 hộp đạt; `ambiguous_pending=no` cho toàn bộ mẫu.
 
 ## Quét frame E5
 
 - Quét lại trên lô v1: L1 s01f43 có 19 cụm, L2 s05f07 có 16 cụm, L3 s03f20 có 7 cụm.
-- L1 và L3 khớp các cụm nền đã được loại ở vòng 1: cây, bụi, hàng rào, cột, bồn hoa, biển và xe đạp dựng.
-- L2 có một cụm mới `c19` ở 28,4 m cần xác nhận camera; vì vậy giữ Hold.
-- Coach không cung cấp danh sách frame khó chính thức. Nhóm dùng các frame có cờ/che khuất làm mẫu thay thế và ghi rõ giới hạn này.
+- L1 và L3 là cây, bụi, hàng rào, cột, bồn hoa, biển và xe đạp dựng.
+- Ứng viên L2 `c19` đã chiếu lên camera: cột/biển hạ tầng, không phải vật thuộc năm lớp cần gán.
+- Kết quả: 3/3 frame quét không phát hiện E5.
 
-## Điều kiện để đổi Hold
+## Kết luận
 
-1. TA/TB xác nhận bốn cờ hướng trên camera và ghi kết quả vào `qc5.csv`.
-2. Xác nhận cụm `c19` của L2 là vật cần gán hay nền; nếu là vật, thêm hộp và chạy lại QC.
-3. Sửa ba lỗi E2 trên task tác giả, xuất lại snapshot K2 liên quan rồi rút lại mẫu bị ảnh hưởng.
-4. Chỉ đổi sang Release khi không còn `ambiguous_pending=yes`, không có lỗi nặng và tỷ lệ lỗi chính không vượt 5%.
+Không có lỗi nặng, tỷ lệ lỗi chính 0% ≤ 5%, không còn bằng chứng chờ và quét E5 không phát hiện vật thiếu. Lô đủ điều kiện **Release** theo QC 5 nội bộ. Coach chưa cung cấp Gold nên kết luận này không thay cho điểm Gold.

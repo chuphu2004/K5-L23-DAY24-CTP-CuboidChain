@@ -1,4 +1,4 @@
 lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
 L1,s01f43,,da_quet_khong_phat_hien,,,,,,,TA/TB,,"19 cụm ứng viên; chạy lại trên r2_L1_K2 và đối chiếu bằng chứng camera vòng 1: cây, bụi, hàng rào, bãi xe đạp dựng"
-L2,s05f07,c19,cho_phan_xu,,28.4,,,,cụm mới sau khi khóa v1,TA/TB,,"16 cụm ứng viên; 15 cụm khớp nền/cột/bụi đã loại ở vòng 1, c19 cần xác nhận camera trước Release"
+L2,s05f07,,da_quet_khong_phat_hien,,,,,,,TA/TB,,"16 cụm ứng viên; c19 chiếu lên camera là cột/biển hạ tầng, các cụm còn lại là nền, cột hoặc bụi"
 L3,s03f20,,da_quet_khong_phat_hien,,,,,,,TA/TB,,"7 cụm ứng viên; chạy lại trên r2_L3_K2, khớp hàng rào/cột/bồn hoa/biển quảng cáo đã đối chiếu"

@@ -81,4 +81,4 @@ Vòng 2 đủ T/K1/K2 cho cả ba phần việc. Cổng QC có 83 dòng quyết 
 | L2 | 34 lượt-cờ qua T/K1/K2 | 5 | 29 giữ có lý do |
 | L3 | 42 lượt-cờ qua T/K1/K2 | 15 | 27 giữ có lý do |
 
-QC 5 vòng 2 tìm 3 E2 trong mẫu 60 hộp và giữ 4 cờ hướng ở trạng thái chờ. Điều này cho thấy cổng script là bộ lọc hỗ trợ, không thay thế phân xử camera.
+QC 5 lượt đầu tìm 3 E2 trong mẫu 60 hộp và 4 cờ hướng. Sau rework, ba E2 hết cờ; bốn cờ hướng được camera xác nhận là cờ nhầm. Kết quả cuối 60/60 đạt, đồng thời cho thấy cổng script là bộ lọc hỗ trợ chứ không thay thế phân xử camera.

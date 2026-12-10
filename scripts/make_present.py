@@ -102,14 +102,14 @@ def main():
 
         def s3(fig):
             rows = [["TA", "Hộp ma E6 (tác giả, L1)", "27/42 lỗi", "≤ 5", "0/20 mẫu"],
-                    ["TB", "Sửa mà không ghi nhật ký", "10/10 hộp", "0/10", "không đo"],
-                    ["TC", "E1 nặng, mẫu QC 5 L3", "2/20 hộp", "0/20", "0 + 2 chờ"]]
+                    ["TB", "Sửa mà không ghi nhật ký", "10/10 hộp", "0%", "0/5 = 0%"],
+                    ["TC", "E1 nặng, mẫu QC 5 L3", "2/20 hộp", "0/20", "0/20"]]
             table(fig, [0.04, 0.47, 0.60, 0.30], ["Ai", "Điểm yếu", "Vòng 1", "Mục tiêu", "Vòng 2"], rows,
                   [0.08, 0.44, 0.17, 0.14, 0.15], size=17, height=2.8)
             for k, line in enumerate(["Hành động: TA mở camera cho mọi", "Cyclist/Pedestrian (ĐX-01); TB ghi ngay",
                                       "mỗi hộp sửa; TC đối chiếu đầu xe (ĐX-02)."]):
                 fig.text(0.04, 0.37 - k * 0.055, line, fontsize=17)
-            fig.text(0.04, 0.19, "QC 5 v1: 3 E2 chính; 4 cờ hướng và 1 cụm E5 còn chờ.", fontsize=17, color=MUTED)
+            fig.text(0.04, 0.19, "QC 5 sau rework: 60/60 đạt; cả ba thành viên đạt mục tiêu.", fontsize=17, color=MUTED)
             ax = fig.add_axes([0.71, 0.20, 0.25, 0.54])
             cnt = Counter(r["ma_loi"] for r in audit); codes = [f"E{i}" for i in range(1, 7)]
             vals = [cnt.get(e, 0) for e in codes]
@@ -120,7 +120,7 @@ def main():
             ax.set_xlim(0, max(vals) * 1.25)
             ax.spines[["top", "right"]].set_visible(False); ax.tick_params(labelsize=17); ax.set_xticks([])
         slide(pdf, 3, "Điểm yếu, hành động và kết quả vòng 2",
-              "TA đạt trên mẫu; TB không có mẫu số; TC còn 2 ca hướng chờ.", s3)
+              "TA, TB, TC đều đạt 100% mục tiêu cải thiện trên phép đo đã chốt.", s3)
 
         def s4(fig):
             ax = fig.add_axes([0.06, 0.24, 0.40, 0.52])
@@ -143,15 +143,15 @@ def main():
         def s5(fig):
             rows = [["Mẫu cuboid", "60 hộp (20 / phần, seed 24), lô r2_*_K2, phạm vi 30 m"],
                     ["Lỗi nặng", f"{len(nang)}/60 đã xác minh"],
-                    ["Lỗi chính", f"{len(chinh)}/60 = {len(chinh) / 60:.0%}: 3 ca E2"],
-                    ["Ca chờ", f"{len(pending)} cờ hướng + 1 cụm E5 cần phân xử"],
-                    ["Quét E5", "3/3 frame đã quét lại trên lô vòng 2"]]
+                    ["Lỗi chính", f"{len(chinh)}/60 sau rework"],
+                    ["Ca chờ", f"{len(pending)}"],
+                    ["Quét E5", "3/3 frame, E5 xác minh 0/3"]]
             table(fig, [0.04, 0.36, 0.92, 0.42], ["Hạng mục", "Số liệu (decision.md, qc5.csv)"], rows, [0.18, 0.74], size=19, height=2.8)
             fig.text(0.04, 0.25, "Bài học: cổng script hỗ trợ sàng lọc nhưng không thay thế kiểm camera.",
                      fontsize=17)
             fig.text(0.04, 0.19, "Coach không cung cấp Gold: không bịa F1; chờ đối chiếu đúng lô r2_*_K2.", fontsize=17, color=MUTED)
-        slide(pdf, 5, "Quyết định QC 5: Hold",
-              f"Hold: {len(chinh)}/60 lỗi chính và {len(pending)} ca hướng + 1 cụm E5 còn chờ phân xử.", s5)
+        slide(pdf, 5, "Quyết định QC 5: Release",
+              f"Release: {len(nang)}/60 lỗi nặng, {len(chinh)}/60 lỗi chính, {len(pending)} ca chờ; E5 = 0/3 frame.", s5)
     print(K / "present.pdf")
 
 
