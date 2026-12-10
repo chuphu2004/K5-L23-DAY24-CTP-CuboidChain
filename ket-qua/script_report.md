@@ -62,10 +62,12 @@ Cờ đúng (khớp nhật ký):
 1. `r1_L1_T` s02f45 #38922 Cyclist, R_NGUOI_MA: hộp trong bụi hoa, vòng quanh hộp nhiều điểm hơn trong hộp; K1 xóa (E6).
 2. `r1_L1_T` s01f43 #38888 Car, R_DAY: đáy lệch 0,83 m so với nền; K1 sửa (E2).
 3. `r1_L2_K1` s05f07 #10812 Truck, R_NGUOC_DAU + R_HUONG_TRUC: yaw 91° ngược hai xe cùng làn (~270°); K2 quay 180° (E1 nặng).
+4. *(Bổ sung từ K2 L1 `r1_L1_K1`)* s01f43 #849 Cyclist, R_DAY + R_SIZE: đáy chìm 0,67 m (E2) và cao 2,73 m (E3); K2 sửa (số liệu bảng trên giữ mốc 43 dòng lúc chốt vòng 1 trước khi bổ sung `r1_L1_K2`).
 
 Cờ nhầm (đã mở camera và điểm):
 1. `r2_L1_T` s01f43 #39282 Cyclist, R_DAY: 9 điểm dưới hộp là thân xe đạp (bánh bị bụi cây che), luật lấy làm nền; nền thật quanh hộp bằng đáy hộp.
 2. `r2_L1_T` s01f43 #39289 Pedestrian, R_NGUOI_MA: người đứng sát bãi xe đạp và hộp Cyclist 860, nên vòng quanh nhiều điểm; Pedestrian đúng trên cam01.
+3. *(Bổ sung từ K2 L1)* s01f43 #927 Pedestrian, R_NGUOI_MA: cờ báo hộp ma do vòng quanh nhiều điểm, nhưng camera xác nhận đúng là người đi bộ nên K2 giữ hộp.
 
 Luật chưa có ca thật: R_TRUNG (0 cờ) và R_PTS (0 cờ); minh họa bằng cảnh tự tạo trong `tests/test_checks_nhom.py`.
 
