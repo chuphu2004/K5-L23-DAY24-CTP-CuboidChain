@@ -37,8 +37,9 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 
 ## Chốt vòng 1
 
-- Đủ lượt: L2 và L3 có T, K1, K2. **L1 thiếu lượt 3 (K2 = TC)**: chưa có `r1_L1_K2.csv` lúc chốt, nhóm bỏ qua lượt này. Vòng 2 của L1 bắt đầu từ `r1_L1_K1.csv`.
-- Nhật ký `audit_log_r1.csv`: 47 dòng (TB 42 · TC 4 · TA 1).
+- Đủ lượt: L2 và L3 có T, K1, K2. L1 thiếu lượt 3 (K2 = TC) lúc chốt nên vòng 2 của L1 và QC 5 dùng `r1_L1_K1.csv`.
+- Bổ sung sau khi chốt (18:30): TC làm lượt 3 của L1 trên task 57 (máy Tùng), nạp từ `r1_L1_K1.csv` (64/64 hộp, `pp_id` giữ ID nguồn) → `r1_L1_K2.csv`. Sửa 1 hộp: s01f43 #849 Cyclist (E2 đáy chìm 0,67 m, E3 cao 2,73 m), lỗi do K1 gây ra. Cờ E6 `R_NGUOI_MA` ở #927 là cờ nhầm: camera thấy người đi bộ thật, giữ hộp. Lượt bổ sung không đổi lô QC 5 và vòng 2 đã khóa.
+- Nhật ký `audit_log_r1.csv`: 49 dòng (TB 42 · TC 4 + 2 lượt 3 L1 · TA 1).
 - `script_eval` vòng 1 (`script_eval_r1.json`, cờ ở `script_flags_r1.csv`): 118 cờ, 43 lỗi đo được, khớp 3 → recall 0,07, precision tối thiểu 0,025. R_DAY chiếm 76/118 cờ, chỉ khớp 2. Không luật nào bắt E6 (27 lỗi hộp ma trong nhật ký).
 
 ## Chuẩn bị vòng 2
