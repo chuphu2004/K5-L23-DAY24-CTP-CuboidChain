@@ -33,3 +33,10 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 
 - L1 lượt tác giả: sau khi TA lưu, nhóm dùng script đối chiếu camera để sửa thêm 19 hộp (5 ngược đầu, 9 đáy, 1 lớp, 1 kích thước, xóa 2, thêm 2) trước khi xuất `r1_L1_T.csv`. Vì vậy số lỗi K1 tìm được ở L1 có thể thấp hơn các phần khác.
 - Kiểm chéo không sang máy tác giả: người kiểm nạp snapshot của lượt trước vào task CVAT trên máy mình. L3 lượt K1 (TA): task 57 nạp từ `r1_L3_T.csv`, khớp 110/110 hộp. Thuộc tính `pp_id` giữ ID hộp trong snapshot nguồn để ghi `box_id` của nhật ký.
+- Lượt 3 của L2 (TA, K2): task 58 nạp từ `r1_L2_K1.csv` (65/65 hộp), sửa 1 hộp → `r1_L2_K2.csv`.
+
+## Chốt vòng 1
+
+- Đủ lượt: L2 và L3 có T, K1, K2. **L1 thiếu lượt 3 (K2 = TC)**: chưa có `r1_L1_K2.csv` lúc chốt, nhóm bỏ qua lượt này. Vòng 2 của L1 bắt đầu từ `r1_L1_K1.csv`.
+- Nhật ký `audit_log_r1.csv`: 47 dòng (TB 42 · TC 4 · TA 1).
+- `script_eval` vòng 1 (`script_eval_r1.json`, cờ ở `script_flags_r1.csv`): 118 cờ, 43 lỗi đo được, khớp 3 → recall 0,07, precision tối thiểu 0,025. R_DAY chiếm 76/118 cờ, chỉ khớp 2. Không luật nào bắt E6 (27 lỗi hộp ma trong nhật ký).
