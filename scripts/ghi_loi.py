@@ -56,7 +56,10 @@ def main():
     p.add_argument("--class", dest="cls", help="bắt buộc với E5 không có box_id")
     p.add_argument("--round", choices=("1", "2"), default="1")
     p.add_argument("--out", type=Path, help="mặc định local/audit_r<round>_<toi>.csv")
+    p.add_argument("--co", help="vòng 2, cột co_bi_script_co: tên luật đã cờ hộp này (vd R_DAY) hoặc 0")
     args = p.parse_args()
+    if (args.round == "2") != (args.co is not None):
+        p.exit(2, "✗ --co bắt buộc ở vòng 2 và chỉ dùng ở vòng 2\n")
     out_dir = ROOT / "ket-qua"
     schedule_file = out_dir / ("schedule.csv" if args.round == "1" else "schedule_r2.csv")
     try:
@@ -68,17 +71,19 @@ def main():
         if args.box_id and not snap_rows:
             raise ValueError(f"chưa có {snap.relative_to(ROOT)}: xuất snapshot trước khi ghi")
         record, _ = build_row(args, schedule, snap_rows)
+        if args.co is not None:
+            record["co_bi_script_co"] = args.co.strip()
     except (OSError, ValueError) as exc:
         p.exit(2, f"✗ {exc}\n")
     out = args.out or ROOT / "local" / f"audit_r{args.round}_{args.toi}.csv"
     out.parent.mkdir(exist_ok=True)
     new = not out.exists()
     with out.open("a", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, HEADER)
+        writer = csv.DictWriter(handle, list(record))
         if new:
             writer.writeheader()
         writer.writerow(record)
-    print(f"✓ {out.relative_to(ROOT)}: " + ",".join(record.values()))
+    print(f"✓ {out}: " + ",".join(record.values()))
 
 
 if __name__ == "__main__":

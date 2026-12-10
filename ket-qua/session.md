@@ -43,6 +43,8 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 
 ## Chuẩn bị vòng 2
 
-- Đề xuất đổi quy tắc: ĐX-01 (R-NXX-07, hộp ma), ĐX-02 (R-NXX-03, hướng đầu xe), ĐX-03 (R-NXX-04, đo đáy) trong `cr_form.csv`, đang `cho_duyet` chờ Coach.
-- `guideline_v1.md`: bản nháp, chỉ áp dụng các đề xuất đã duyệt; chưa có đơn đổi yêu cầu của khách (mục 9.2).
+- Coach duyệt cả 3 đề xuất ĐX-01 (R-NXX-07, hộp ma), ĐX-02 (R-NXX-03, hướng đầu xe), ĐX-03 (R-NXX-04, đo đáy). Khách ra **đơn A**: thêm ĐX-04 (phạm vi 30 m, dung sai kích thước 5% xe / 10% người và xe đạp). Cả 4 ở `cr_form.csv`, đã áp vào `guideline_v1.md`.
+- `checks.py` cho vòng 2: `RANGE_M = 30`, R_SIZE dung sai theo đơn A, R_DAY đo nền ngay dưới hộp (ĐX-03), luật mới R_NGUOI_MA (ĐX-01). Đo lại trên bộ vòng 1 (50 m): recall 0,07 → 0,30, precision tối thiểu 0,025 → 0,088; R_NGUOI_MA khớp 10/23 cờ.
+- Nhật ký vòng 2: `scripts/ghi_loi.py ... --round 2 --co <luật|0>` điền cột `co_bi_script_co`.
+- L1 vòng 2, lượt tác giả (TA): task 59 nạp từ `r1_L1_K1.csv` (64/64 hộp, 40 hộp trong 30 m). Cổng QC trước khi sửa: 3 cờ.
 - `schedule_r2.csv` sinh bằng `session.py --round 2` (cùng SHA256 frame): giữ tác giả, đổi chỗ K1/K2. L1: TA/TC/TB · L2: TB/TA/TC · L3: TC/TB/TA.

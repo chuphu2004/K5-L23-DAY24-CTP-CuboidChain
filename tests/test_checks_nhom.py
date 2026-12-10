@@ -43,6 +43,14 @@ class GroupRulesTest(unittest.TestCase):
             out = run(CHECKS, snap, "--data-vf", tmp / "vf").stdout
             self.assertIn("s01f00,3,E1,R_NGUOC_DAU", out)
 
+            # ĐX-01: Pedestrian dính thân xe 1 là hộp ma; Pedestrian giữa mặt đường trống thì không.
+            ped = dict(car(6, 11.5), id="6", **{"class": "Pedestrian"}, l=0.6, w=0.6, h=1.7, y=0.6)
+            lone = dict(ped, id="7", x=0.0, y=-8)
+            write(snap, [car(1, 10), ped, lone])
+            out = run(CHECKS, snap, "--data-vf", tmp / "vf").stdout
+            self.assertIn("s01f00,6,E6,R_NGUOI_MA", out)
+            self.assertNotIn("s01f00,7,E6,R_NGUOI_MA", out)
+
 
 if __name__ == "__main__":
     unittest.main()
