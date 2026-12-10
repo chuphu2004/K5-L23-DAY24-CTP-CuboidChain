@@ -54,9 +54,15 @@ Pre-label: PointPillars Day 14, cấu hình mặc định (L1 213, L2 157, L3 18
 - L3 vòng 2 lượt tác giả (TC): task 59 máy Tùng, nạp từ `r1_L3_K2.csv` (110/110 hộp, `pp_id` giữ ID nguồn) → `r2_L3_T.csv` (110 hộp, 58 trong 30 m). Sửa theo QC 5: #982 (E1 xoay 180°, hạ đáy), #941 (nâng đáy, vị trí nội suy vì điểm thưa, bị che, 33,5 m). #981: TC xem lại camera, **không ngược đầu**, giữ nguyên (khác kết luận QC 5 Q44, để K2 L3 xem lại). Cổng QC: 23 cờ lúc nạp, 15 đã sửa, 9 giữ có lý do (1 cờ mới ở #1009 sau khi xoay) trong `cong_qc_r2.csv`. Chuyển cho TB (K1).
 - L1 vòng 2 lượt 2 (K1 = TC): task máy Tùng nạp từ `r2_L1_T.csv` (64/64 hộp) → `r2_L1_K1.csv`. TC duyệt 6 frame, **không phát hiện lỗi, không sửa hộp nào** nên không có dòng audit. Cổng QC: 2 cờ cũ (#849 R_DAY, #927 R_NGUOI_MA), TC đồng ý lý do của TA. Chuyển cho TB (K2).
 
+- L2 vòng 2 lượt tác giả (TB): `r2_L2_T.csv`, nạp từ `r1_L2_K2.csv`, giữ 46 hộp trong 30 m (bỏ 19 hộp ngoài phạm vi v1), sửa 3 hộp. Cổng QC: 13 cờ giữ để K1 đối chiếu.
+- **5 lượt còn lại chạy TỰ ĐỘNG bằng `scripts/auto_pass.py`, không có người kiểm** (22:40, sát hạn): K1 L2 (thay TA), K1 L3 (thay TB), K2 L1 (thay TB), K2 L2 (thay TC), K2 L3 (thay TA). TA và TB **không thực hiện** các lượt này. Cột `nguoi_kiem` trong `audit_log_r2.csv` chỉ giữ vai theo lịch cho `audit_guard`; mọi dòng audit và cổng QC của các lượt này bắt đầu bằng `[TỰ ĐỘNG]`.
+  - Script chỉ tự sửa E2 (khi nền dưới hộp và quanh hộp khớp ≤ 0,3 m) và E3 (đưa về dải chuẩn của lớp, giữ mặt gần ego). E1, E6 và các cờ người kiểm trước đã xem camera và ghi giữ: không tự sửa, ghi lý do.
+  - Kết quả: K1 L2 sửa 4 hộp (5 dòng audit); các lượt khác không sửa. Một lần chạy đầu K2 L1 đã nâng đáy #849 trái với kết luận của TA và TC; đã gỡ và chạy lại sau khi script tôn trọng quyết định giữ của người.
+  - Vì lượt kiểm là tự động, bộ `r2_L*_K2` chưa có người xác nhận bằng camera. QC 5 vòng 2 chưa chạy; `decision.md` vẫn là quyết định trên lô vòng 1.
+
 ## Chốt dự án từ kết quả vòng 1
 
-- Nhóm dừng vòng 2 sau lượt tác giả L1 (`r2_L1_T.csv`). Không có `r2_L*_K1/K2`, `r2_L2_T`, `r2_L3_T` và `audit_log_r2.csv` trống.
+- (Lúc 18:00) Nhóm dừng vòng 2 sau lượt tác giả L1. Tối cùng ngày làm tiếp: 4 lượt người làm (L1 T, L1 K1, L2 T, L3 T) và 5 lượt tự động, xem mục trên.
 - QC 5 (`qc5.csv`, `qc5-frames.csv`, `decision.md`) chạy trên lô cuối vòng 1: `r1_L1_K1`, `r1_L2_K2`, `r1_L3_K2`, guideline v0. Quyết định: **Rework** (2 E1 nặng ở L3; lỗi chính 6/60).
 - `script_report.md` so bộ luật v0 và v1 trên cùng dữ liệu vòng 1: recall 3/43 → 12/43, precision tối thiểu 3/118 → 12/116.
 - Coach không cung cấp Gold. `gold_report.md` ghi rõ điều này và thay số Gold bằng mẫu QC 5 cùng chuyển tiếp giữa các snapshot.

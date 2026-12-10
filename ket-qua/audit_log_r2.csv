@@ -1,1 +1,6 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L2,s03f10,1065,Car,TB,TA,2,E3,chinh,co,T,"[TỰ ĐỘNG] lượt chạy bằng scripts/auto_pass.py, TA không thực hiện; dài 3.60→3.80 m",R_SIZE
+2,L2,s04f55,1081,Car,TB,TA,2,E2,chinh,co,T,"[TỰ ĐỘNG] lượt chạy bằng scripts/auto_pass.py, TA không thực hiện; đáy -1.31→-1.71 m (nền dưới hộp -1.71, quanh hộp -1.71)",R_DAY
+2,L2,s05f07,1103,Car,TB,TA,2,E3,chinh,co,T,"[TỰ ĐỘNG] lượt chạy bằng scripts/auto_pass.py, TA không thực hiện; rộng 1.58→1.70 m",R_SIZE
+2,L2,s05f07,1104,Truck,TB,TA,2,E2,chinh,co,T,"[TỰ ĐỘNG] lượt chạy bằng scripts/auto_pass.py, TA không thực hiện; đáy -2.07→-1.73 m (nền dưới hộp -1.73, quanh hộp -1.73)",R_DAY
+2,L2,s05f07,1104,Truck,TB,TA,2,E3,chinh,co,T,"[TỰ ĐỘNG] lượt chạy bằng scripts/auto_pass.py, TA không thực hiện; rộng 3.06→2.60 m",R_SIZE
