@@ -26,3 +26,5 @@ L3,1,TC,s04f19,11072,R_HUONG_TRUC,giu_ly_do,(r1 #1009) đã xoay 180° theo came
 L3,1,TC,s04f19,11074,R_HUONG_TRUC,giu_ly_do,"(r1 #1011) camera thấy xe làn ngược chiều, hướng hộp đúng đầu xe; cụm điểm chỉ thấy một mặt nên trục PCA lệch"
 L3,1,TC,s04f19,11079,R_NGUOC_DAU,giu_ly_do,"(r1 #1016) xe làn ngược chiều, camera thấy đầu xe theo hướng 90°; ngược với cụm #997/#999/#1009 là đúng"
 L3,1,TC,s04f43,11020,R_DAY,giu_ly_do,"(r1 #1034) nền quanh hộp -1,86 m (930 điểm) khớp đáy -1,83 m; điểm dưới hộp -1,50 m là thân xe đạp, cờ nhầm của cách đo ĐX-03"
+L1,2,TC,s01f43,10947,R_DAY,giu_ly_do,"(r2_L1_T #39282, r1 #849) TC xem lại: 9 điểm ngay dưới hộp là thân xe đạp, bánh bị bụi cây che; nền quanh hộp -1,33 m = đáy hộp. Đồng ý lý do của TA, giữ"
+L1,2,TC,s01f43,10954,R_NGUOI_MA,giu_ly_do,"(r2_L1_T #39289, r1 #927) TC xem lại cam01: có người đi bộ thật cạnh người đi xe đạp (hộp 860). Đồng ý lý do của TA, giữ"
