@@ -4,7 +4,7 @@
 
 ## Phiên bản được đối chiếu
 
-- Lô chốt từ vòng 1 (không có vòng 2): `r1_L1_K1.csv` (L1 thiếu K2), `r1_L2_K2.csv`, `r1_L3_K2.csv`.
+- Lô chốt từ vòng 1 (không có vòng 2): `r1_L1_K1.csv` (lô khóa trước khi có `r1_L1_K2`), `r1_L2_K2.csv`, `r1_L3_K2.csv`.
 - Guideline: `guideline_v0.md` (50 m, dung sai 15%).
 - Mốc commit khóa lô: `a28ea27`.
 
@@ -26,7 +26,7 @@ Chỉ đếm các ca đã xác minh: dòng nhật ký và lỗi QC 5. Đây khô
 
 | Chuyển tiếp | T → K1 | K1 → K2 | Ca tiêu biểu |
 | --- | ---: | ---: | --- |
-| Sai → đúng (bắt thật) | 46 | 1 | L1: K1 xóa 27 hộp ma; L2: K2 quay 180° xe tải #10812 |
+| Sai → đúng (bắt thật) | 46 | 2 | L1: K1 xóa 27 hộp ma; L2: K2 quay 180° xe tải #10812; L1: K2 sửa lại #849 |
 | Đúng → sai (gây thêm) | 1 | 0 | L1 #38890 → #849: K1 đổi Pedestrian → Cyclist nhưng kéo cao 1,57 → 2,73 m |
 | Sai → sai (bỏ lọt) | 3 | 3 | L3 #981, #982, #941: giữ nguyên từ pre-label qua cả T, K1, K2 |
 

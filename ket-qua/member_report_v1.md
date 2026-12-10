@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu v1 · Nhóm NXX
 
-Nguồn vòng 1: `audit_log_r1.csv` (47 dòng, 1 lỗi do K2 tìm thấy sau K1).  
+Nguồn vòng 1: `audit_log_r1.csv` (49 dòng, 3 lỗi do K2 tìm thấy sau K1: 1 bỏ lọt ở L2, 2 do K1 gây thêm ở L1).  
 Nguồn vòng 2: **không có**. Nhóm quyết định chốt từ kết quả vòng 1 và dừng vòng 2 sau lượt tác giả L1 (`r2_L1_T.csv`), nên `audit_log_r2.csv` trống.
 
 Chỉ điền kết quả sau khi chạy `audit_guard.py` và `audit_report.py` cho cả hai vòng.
@@ -33,7 +33,7 @@ Công thức: `(kết quả vòng 2 − vòng 1) / (mục tiêu − vòng 1)`. N
 | Vòng | Người kiểm K1 | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Gây thêm |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | TA | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 1 | TB | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | TB | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | 1 | TC | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 2 | TA | — | — | — | — | — | — | — | — | — | — |
 | 2 | TB | — | — | — | — | — | — | — | — | — | — |
@@ -45,12 +45,12 @@ Không có vòng 2 nên không có kết luận về thay đổi. Ba kết luậ
 
 1. Lỗi tác giả tập trung ở hộp ma: E6 chiếm 27/44 lỗi tác giả của cả nhóm (61%), toàn bộ ở L1. Luật R_NGUOI_MA (ĐX-01) bắt được 10/27 ca này trên cùng dữ liệu, trong khi bộ luật v0 bắt 0/27.
 2. Đồng thuận giữa các lượt không bảo đảm đúng: QC 5 tìm 2/60 hộp E1 nặng và 6/60 lỗi chính (10%) trong lô đã qua đủ 3 lượt (L2, L3) hoặc 2 lượt (L1). Cả 2 ca E1 nặng ở L3 đều đi qua T, K1 (TA) và K2 (TB) mà không ai ghi.
-3. Lượt 3 ghi rất ít: 1/47 dòng nhật ký đến từ lượt 3 (L2), còn lượt 3 của L3 sửa 10 hộp nhưng có 0 dòng. Vì vậy Bảng "bỏ lọt sau K1" chỉ có 1 ca và không đủ để đánh giá người kiểm K1.
+3. Lượt 3 ghi rất ít: 3/49 dòng nhật ký đến từ lượt 3 (1 ở L2, 2 ở L1), còn lượt 3 của L3 sửa 10 hộp nhưng có 0 dòng. Sau K1 chỉ ghi được 1 lỗi bỏ lọt và 1 hộp do K1 gây thêm (L1 #849), quá ít để đánh giá người kiểm K1.
 
 ## Khác biệt cần nêu khi so sánh
 
 - Vai đã đổi ở vòng 2: theo `schedule_r2.csv` (đổi K1/K2), nhưng chỉ lượt tác giả L1 đã chạy.
-- Khác biệt về số hộp hoặc phần việc: L1 thiếu lượt K2 ở vòng 1 nên lô chốt dùng `r1_L1_K1`.
+- Khác biệt về số hộp hoặc phần việc: lượt K2 của L1 (`r1_L1_K2`) nộp sau khi khóa lô, nên QC 5 vẫn dùng `r1_L1_K1`. Số `script_eval` giữ mốc 43 dòng audit lúc chốt.
 - Quy tắc v1 ảnh hưởng phép đo: đơn A rút phạm vi về 30 m và siết dung sai 5%/10%. Mọi số trên đây đo theo v0 (50 m, 15%).
 - Trường hợp không so sánh được và lý do: cả 3 chỉ số cá nhân, vì không có nhật ký vòng 2.
 

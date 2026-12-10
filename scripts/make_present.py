@@ -83,7 +83,7 @@ def main():
                 y = 2.8 - i * 1.1
                 ax.text(0.05, y, r["lat"], fontsize=20, weight="bold", va="center")
                 for j, role in enumerate(("T", "K1", "K2")):
-                    done = not (r["lat"] == "L1" and role == "K2")
+                    done = True
                     ax.add_patch(plt.Rectangle((0.5 + j * 1.15, y - 0.32), 0.9, 0.64, fc="#dbeafe" if done else "#fee2e2",
                                                ec=ACCENT if done else BAD, lw=1.5))
                     ax.text(0.95 + j * 1.15, y, f"{role}: {r[role]}" + ("" if done else " ✗"), ha="center", va="center", fontsize=17)
@@ -97,7 +97,7 @@ def main():
             fig.text(0.04, 0.22, "Kiểm chéo: nạp snapshot lượt trước vào CVAT máy người kiểm; mỗi lượt xuất một snapshot.",
                      fontsize=17, color=MUTED)
         slide(pdf, 2, "Dây chuyền và phân vai (vòng 1)",
-              "Vòng 1 xong 8/9 lượt (thiếu K2 của L1); không ai tự kiểm phần của mình.", s2)
+              "Vòng 1 đủ 9/9 lượt (K2 của L1 nộp sau khi khóa QC 5); không ai tự kiểm phần mình.", s2)
 
         def s3(fig):
             rows = [["TA", "Hộp ma E6 (tác giả, L1)", "27/42 lỗi", "≤ 5", "chưa đo"],

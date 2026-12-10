@@ -7,7 +7,7 @@ Căn cứ: mẫu cuboid có **2 lỗi nặng đã xác minh** (E1 ngược đầ
 ## Lô được kiểm
 
 - Nhóm chốt từ kết quả **vòng 1** và không chạy vòng 2 (L1 chỉ xong lượt tác giả vòng 2). Lô gồm bản cuối vòng 1 của từng phần việc:
-  - L1: `r1_L1_K1.csv` (L1 không có lượt K2, xem `session.md`)
+  - L1: `r1_L1_K1.csv`: lô khóa trước khi có `r1_L1_K2.csv`. Lượt K2 nộp bổ sung chỉ sửa #849, một lỗi chính trong mẫu; nếu tính lại, lỗi chính còn 5/60 = 8,3% > 5%, nên quyết định không đổi.
   - L2: `r1_L2_K2.csv`
   - L3: `r1_L3_K2.csv`
 - Guideline áp dụng: `guideline_v0.md` (phạm vi 50 m, dung sai 15%), vì lô được gán theo v0.

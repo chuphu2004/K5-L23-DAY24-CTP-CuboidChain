@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu v0 · Nhóm NXX
 
-Nguồn: audit_log_r1.csv (47 dòng; 1 lỗi tìm thấy ở lượt 3). L1 thiếu lượt 3 (xem `session.md`), nên Bảng 2 chỉ có L2 và L3. Bảng sinh từ `scripts/audit_report.py`.
+Nguồn: audit_log_r1.csv (49 dòng; 3 lỗi tìm thấy ở lượt 3: 1 ở L2, 2 ở L1 trên cùng hộp #849 do K1 gây thêm). Lượt 3 của L1 nộp bổ sung sau khi chốt (xem `session.md`). Bảng sinh từ `scripts/audit_report.py`.
 
 ## Bảng 1 · Mã lỗi × tác giả
 
@@ -15,7 +15,7 @@ Nguồn: audit_log_r1.csv (47 dòng; 1 lỗi tìm thấy ở lượt 3). L1 thi�
 | Người kiểm | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Gây thêm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TA | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| TB | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| TB | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 (1 hộp: L1 #849, E2 + E3) |
 | TC | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 ## Mỗi người một điểm yếu, một hành động
