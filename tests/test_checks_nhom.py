@@ -37,6 +37,12 @@ class GroupRulesTest(unittest.TestCase):
             self.assertIn("s01f00,3,E1,R_NGUOC_DAU", out)
             self.assertNotIn("s01f00,1,E1,R_NGUOC_DAU", out)
 
+            # Một xe nhiễu không được che cụm đồng thuận hai xe cùng hướng.
+            noisy = dict(car(4, 15), id="4", y=6, yaw=math.radians(80))
+            write(snap, [car(1, 10), car(2, 20), car(3, 15, yaw=math.pi), noisy])
+            out = run(CHECKS, snap, "--data-vf", tmp / "vf").stdout
+            self.assertIn("s01f00,3,E1,R_NGUOC_DAU", out)
+
 
 if __name__ == "__main__":
     unittest.main()

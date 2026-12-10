@@ -107,16 +107,29 @@ def rule_huong_truc(box, ctx):
 
 
 def rule_nguoc_dau(box, ctx):
-    """E1 ngược đầu: ≥2 xe trong 10 m cùng hướng với nhau (≤30°) mà hộp này cùng trục nhưng ngược đầu (>150°).
-    Làn ngược chiều cũng thỏa điều kiện: đây là cờ để mở camera, không phải kết luận."""
+    """E1 ngược đầu: cụm đồng thuận ≥2 xe trong 10 m có hướng lệch nhau ≤30°,
+    còn hộp này cùng trục nhưng ngược đầu (>150°). Bỏ qua khi hai cụm lớn nhất hòa nhau.
+    Làn ngược chiều vẫn có thể tạo cờ: đây là cờ để mở camera, không phải kết luận."""
     if box["cls"] not in VEHICLES:
         return []
     others = [o for o in ctx.neighbors(box, 10.0) if o["cls"] in VEHICLES]
     if len(others) < 2:
         return []
-    ref = others[0]["yaw"]
-    if any(angle_diff(o["yaw"], ref) > math.radians(30) for o in others):
+    tolerance = math.radians(30)
+    clusters = []
+    for candidate in others:
+        cluster = [o for o in others if angle_diff(o["yaw"], candidate["yaw"]) <= tolerance]
+        signature = frozenset(o["id"] for o in cluster)
+        if signature and all(signature != seen[0] for seen in clusters):
+            clusters.append((signature, cluster))
+    clusters.sort(key=lambda item: len(item[1]), reverse=True)
+    if len(clusters[0][1]) < 2:
         return []
+    if len(clusters) > 1 and len(clusters[0][1]) == len(clusters[1][1]):
+        return []
+    consensus = clusters[0][1]
+    ref = math.atan2(sum(math.sin(o["yaw"]) for o in consensus),
+                     sum(math.cos(o["yaw"]) for o in consensus))
     return ["E1"] if angle_diff(box["yaw"], ref) > math.radians(150) else []
 
 
