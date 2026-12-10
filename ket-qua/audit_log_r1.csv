@@ -46,3 +46,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L1,s04f05,39034,Cyclist,TA,TB,2,E6,chinh,co,T,R-NXX-07: xoa hop ma / thua
 1,L1,s04f10,,Bus,TA,TB,2,E5,nang,co,T,R-NXX-02: bo sung vat thieu tai 27.3 m
 1,L2,s05f07,10812,Truck,TB,TA,3,E1,nang,co,PL,"R-NXX-03: cam09 thấy đầu xe tải (cabin, lưới tản nhiệt) nhưng +X chỉ ra xa ego, yaw 91° lệch 180° so với 10800/10803 cùng làn (~270°); có từ pre-label (830, yaw 87°), T và K1 giữ nguyên"
+1,L1,s01f43,849,Cyclist,TA,TC,3,E2,chinh,co,K1,"K1 đổi Pedestrian→Cyclist và phóng hộp, đáy chìm 0,67 m dưới nền ở Side; nâng cả hộp"
+1,L1,s01f43,849,Cyclist,TA,TC,3,E3,chinh,co,K1,"cao 2,73 m (>15% so với người đi xe đạp); thu về 2,06 m, dài 2,30→2,02 m"
